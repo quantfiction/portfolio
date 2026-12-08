@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" class="warm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Blandin — Data & AI Engineer</title>
+<meta name="description" content="Brian Blandin builds data and AI systems, and makes sure the numbers they produce hold up. Applied AI, data engineering, and markets & growth research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#8f9bff; --accent-ink:#0c0d1f; --accent-dim:rgba(143,155,255,.14);
+    --sans:"Geist", system-ui, sans-serif; --mono:"Geist Mono", ui-monospace, monospace;
+  }
+  html.cool{--bg:#0a0b0d;--bg2:#111317;--bg3:#16191e;--line:#22252b;--text:#ecebe7;--dim:#8d8f95;--faint:#5a5d64;--fade:10,11,13}
+  html.warm{--bg:#12100d;--bg2:#1a1713;--bg3:#211d18;--line:#2d2822;--text:#f1ece3;--dim:#9c9488;--faint:#675f55;--fade:18,16,13}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .w{max-width:1200px;margin:0 auto;padding:0 40px}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--line)}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(var(--fade),.88) 0,rgba(var(--fade),.5) 45%,rgba(var(--fade),0) 72%)}
+  .hero > .w{width:100%;position:relative;z-index:2}
+  .top{display:flex;justify-content:space-between;align-items:center;padding-top:28px}
+  .top nav{display:flex;gap:28px}
+  .top nav a:hover{color:var(--text)}
+  .hc{margin-top:auto;padding-bottom:56px}
+
+  .lanes{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(var(--fade),.6);backdrop-filter:blur(6px);margin-bottom:34px;flex-wrap:wrap}
+  .lanes button{font:500 13px/1 var(--sans);color:var(--dim);background:none;border:0;padding:9px 14px;border-radius:999px;cursor:pointer}
+  .lanes button:hover{color:var(--text)}
+  .lanes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+  .hc h1{font-weight:600;font-size:clamp(44px,6.4vw,90px);line-height:1;letter-spacing:-.045em;max-width:19ch;transition:opacity .25s}
+  .hc h1 span{color:var(--accent)}
+  .hc .meta{display:flex;gap:56px;margin-top:34px;align-items:flex-end;flex-wrap:wrap}
+  .hc .meta p{max-width:50ch;color:var(--dim);transition:opacity .25s}
+  .hc .meta p b{color:var(--text);font-weight:500}
+  .cta{display:inline-flex;gap:10px;align-items:center;background:var(--accent);color:var(--accent-ink);padding:14px 22px;font-weight:600;font-size:15px;border-radius:2px;white-space:nowrap}
+  .cta:hover{filter:brightness(1.1)}
+  .swap{opacity:0}
+
+  /* strip */
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .strip div{padding:28px 24px;border-right:1px solid var(--line)}
+  .strip div:first-child{padding-left:0}
+  .strip div:last-child{border-right:0}
+  .strip b{display:block;font-weight:500;font-size:44px;letter-spacing:-.04em;line-height:1}
+  .strip span{display:block;margin-top:10px}
+
+  /* section */
+  section.s{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:96px 0;border-bottom:1px solid var(--line)}
+  .s > header{position:sticky;top:32px;align-self:start}
+  .s > header h2{font-size:28px;font-weight:500;letter-spacing:-.03em;margin-top:12px;line-height:1.15}
+  .s > header p{color:var(--dim);font-size:15px;margin-top:12px}
+
+  /* cards */
+  .case{display:grid;grid-template-columns:1fr 210px;gap:32px;padding:32px 0;border-top:1px solid var(--line)}
+  .case:first-child{border-top:0;padding-top:0}
+  .case h3{font-size:24px;font-weight:500;letter-spacing:-.025em;line-height:1.2}
+  .case p{color:var(--dim);margin-top:10px;max-width:62ch}
+  .case .out{color:var(--text);margin-top:12px;padding-left:14px;border-left:2px solid var(--accent);font-size:16px}
+  .case .tag{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap}
+  .case .tag i{font-style:normal;color:var(--accent)}
+  .num{text-align:right}
+  .num b{display:block;font-weight:500;font-size:46px;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+  .num span{display:block;margin-top:8px;font-size:11px}
+  .num .pair{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  .num s{position:relative;font-weight:400;font-size:28px;letter-spacing:-.04em;color:var(--faint);text-decoration:none}
+  .num s::after{content:"";position:absolute;left:-4px;right:-4px;top:54%;height:3px;background:var(--accent);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.6,0,.3,1) .2s}
+  .num.seen s::after{transform:scaleX(1)}
+
+  .more{margin-top:8px}
+  .more summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-top:1px solid var(--line);color:var(--dim)}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary:hover{color:var(--text)}
+  .more summary::after{content:"+";font-family:var(--mono);font-size:18px}
+  .more[open] summary::after{content:"–"}
+  .mini{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .mini div{background:var(--bg);padding:18px 20px}
+  .mini h4{font-weight:500;font-size:16px;letter-spacing:-.01em}
+  .mini p{color:var(--dim);font-size:14px;margin-top:4px}
+  .mini .mono{margin-bottom:8px;display:block;font-size:10.5px}
+
+  /* how */
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .how div{background:var(--bg);padding:26px}
+  .how b{display:block;font-weight:500;font-size:20px;letter-spacing:-.02em}
+  .how p{color:var(--dim);font-size:15px;margin-top:8px}
+
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .pr{background:var(--bg);padding:28px;display:flex;flex-direction:column;min-height:260px;transition:background .2s}
+  .pr:hover{background:var(--bg2)}
+  .pr h3{font-size:26px;font-weight:600;letter-spacing:-.03em;margin-top:14px}
+  .pr p{color:var(--dim);font-size:15px;margin-top:12px;flex:1}
+  .pr .ft{display:flex;justify-content:space-between;margin-top:24px}
+  .pr .ft a{color:var(--accent)}
+
+  .cv{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .cv ol{list-style:none}
+  .cv li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+  .cv li b{display:block;font-weight:500}
+  .cv li small{color:var(--dim);font-size:15px}
+  .cv p{color:var(--dim);font-size:15px;padding:14px 0;border-top:1px solid var(--line)}
+  .cv p b{display:block;color:var(--text);font-weight:500}
+
+  footer{padding:120px 0 56px}
+  footer h2{font-size:clamp(40px,6vw,84px);font-weight:600;letter-spacing:-.045em;line-height:1}
+  footer h2 a{border-bottom:3px solid var(--accent)}
+  footer h2 a:hover{color:var(--accent)}
+  footer .row{display:flex;justify-content:space-between;margin-top:72px;flex-wrap:wrap;gap:16px}
+  footer .row nav{display:flex;gap:28px}
+  footer .row nav a:hover{color:var(--text)}
+
+  @media (max-width:860px){
+    .w{padding:0 20px}
+    .top nav{display:none}
+    .lanes button{padding:8px 10px;font-size:12px}
+    .strip{grid-template-columns:1fr 1fr}
+    .strip div{padding:20px 12px 20px 0!important;border-right:0}
+    .strip b{font-size:32px}
+    section.s{grid-template-columns:1fr;gap:24px;padding:64px 0}
+    .s > header{position:static}
+    .case{grid-template-columns:1fr;gap:12px}
+    .num{text-align:left;order:-1}.num .pair{align-items:flex-start}
+    .mini,.how,.projects,.cv{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.num s::after{transition:none}.hc h1,.hc .meta p{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="w top">
+    <span class="mono" style="color:var(--text)">Brian Blandin</span>
+    <nav class="mono"><a href="#work">Work</a><a href="#how">How I work</a><a href="#projects">Projects</a><a href="#record">Record</a></nav>
+  </div>
+  <div class="w hc">
+    <div class="lanes" role="group" aria-label="Show work for">
+      <button data-lane="all" aria-pressed="true">Everything</button>
+      <button data-lane="ai" aria-pressed="false">Applied AI</button>
+      <button data-lane="data" aria-pressed="false">Data engineering</button>
+      <button data-lane="markets" aria-pressed="false">Markets &amp; growth</button>
+    </div>
+    <h1 id="headline">I build data and AI systems, and make sure the numbers hold up.</h1>
+    <div class="meta">
+      <p id="sub"><b>Nearly five years at The Tie,</b> a market-data company, shipping LLM products, pipelines that move billions of rows, and research that changed client decisions. Before that, seven years at General Motors.</p>
+      <a class="cta" href="mailto:brian.blandin@gmail.com">brian.blandin@gmail.com <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="w">
+  <div class="strip" id="strip"></div>
+
+  <section class="s" id="work">
+    <header><p class="mono" id="workLabel">01 — Selected work</p><h2 id="workTitle">Things I built, and what they changed.</h2><p id="workNote">Pick a lane above to see the work for one kind of role first.</p></header>
+    <div>
+      <div id="cases"></div>
+      <details class="more" id="moreWrap"><summary id="moreSummary">More work</summary><div class="mini" id="mini"></div></details>
+    </div>
+  </section>
+
+  <section class="s" id="how">
+    <header><p class="mono">02 — How I work</p><h2>Ship it, measure it, explain it.</h2></header>
+    <div class="how">
+      <div><b>Evals before launch</b><p>Pass/fail bars set before results come in. If a model misses its own bar, it goes to shadow mode, not production.</p></div>
+      <div><b>Numbers that trace back</b><p>Every figure in a dashboard, deck or generated narrative points to a computed result. Pipelines cut over only after a parity check.</p></div>
+      <div><b>Built for the person deciding</b><p>Client decks for CBOs and growth teams that ended in a concrete call: where to put liquidity, whether to run an airdrop, when to post.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="projects">
+    <header><p class="mono">03 — Personal projects</p><h2>Built on my own time.</h2></header>
+    <div class="projects">
+      <div class="pr"><p class="mono">TypeScript · PostgreSQL</p><h3>Argus</h3>
+        <p>Trade review and coaching for crypto perpetuals: fills rebuilt into round-trip trades in a reconciled ledger, with an agentic coach on top.</p>
+        <div class="ft mono"><span>2026</span><!-- TODO: repo URL --><a href="https://github.com/quantfiction/argus">Source ↗</a></div></div>
+      <div class="pr"><p class="mono">Python</p><h3>lifecycle</h3>
+        <p>A deterministic state machine that takes coding agents from a rough plan to reviewed code, with parallel worktrees and resumable runs.</p>
+        <div class="ft mono"><span>2026</span><!-- TODO: repo URL --><a href="https://github.com/quantfiction/lifecycle">Source ↗</a></div></div>
+      <div class="pr"><p class="mono">Claude Code · Codex</p><h3>57 agent skills</h3>
+        <p>Skills that hold agent-written code to a senior engineer's standard: testing, refactoring, PostgreSQL performance, deployment safety.</p>
+        <div class="ft mono"><span>2026</span><!-- TODO: repo URL --><a href="https://github.com/quantfiction">Source ↗</a></div></div>
+    </div>
+  </section>
+
+  <section class="s" id="record">
+    <header><p class="mono">04 — Record</p><h2>Experience &amp; tools.</h2></header>
+    <div class="cv">
+      <ol>
+        <li><span><b>Director of Data Science (IC)</b><small>The Tie</small></span><span class="mono">2025 —</span></li>
+        <li><span><b>Data Scientist, Labs &amp; Data Eng.</b><small>The Tie</small></span><span class="mono">2022–24</span></li>
+        <li><span><b>Data Analytics Engineer</b><small>General Motors · doubled a truck-axle line's throughput</small></span><span class="mono">2015–22</span></li>
+        <li><span><b>M.S., Data Science</b><small>Indiana University</small></span><span class="mono">2021</span></li>
+        <li><span><b>B.S., Mechanical Engineering</b><small>University of Dayton</small></span><span class="mono">2015</span></li>
+      </ol>
+      <div>
+        <p><b>AI</b>LLM evals, agent harnesses (Claude Code, Codex, OpenCode), MCP, embeddings, entity resolution</p>
+        <p><b>Data</b>Prefect, Coiled, SingleStore, PostgreSQL, DuckDB, Polars, S3, Parquet</p>
+        <p><b>Research</b>Event studies, placebo tests, pre-registration, factor models, audience analytics</p>
+        <p><b>Languages</b>Python, SQL, TypeScript</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="mono" style="margin-bottom:20px">Open to applied AI, data engineering and markets &amp; growth roles</p>
+    <h2>Say hello at <a href="mailto:brian.blandin@gmail.com">brian.blandin<wbr>@gmail.com</a></h2>
+    <div class="row mono">
+      <span>Client work done with The Tie Labs team · clients anonymized</span>
+      <nav><a href="https://www.linkedin.com/in/brian-blandin">LinkedIn ↗</a><a href="https://github.com/quantfiction">GitHub ↗</a></nav>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ---------------- content ---------------- */
+const LANES={
+  all:{h:'I build data and AI systems, and make sure the numbers hold up.',
+       s:'<b>Nearly five years at The Tie,</b> a market-data company, shipping LLM products, pipelines that move billions of rows, and research that changed client decisions. Before that, seven years at General Motors.',
+       strip:[['3.1B','on-chain rows in production'],['54.5→95.3%','tagger precision after evals'],['7','bugs caught that human review missed'],['30×','vendor cost increase avoided']],
+       order:['tagger','pm','mansa','liquidity','reviewer','listing','autodash','migrate'],title:'Things I built, and what they changed.'},
+  ai:{h:'I ship LLM products, and the evals that decide if they’re ready.',
+      s:'<b>Applied AI at The Tie:</b> eval programs with pre-registered bars, an AI code reviewer graded on real PRs, and a dashboard generator that can’t make up numbers.',
+      strip:[['54.5→95.3%','tagger precision'],['−95%','false tags (247 → 12)'],['⅓','the cost of gpt-4o-mini'],['7','bugs caught that human review missed']],
+      order:['tagger','reviewer','autodash','stories','sei'],title:'LLM products and the evals behind them.'},
+  data:{h:'I build pipelines that move billions of rows, and prove them before cutover.',
+      s:'<b>Data engineering at The Tie:</b> prediction-market, social and market-data ingestion, five parity-checked migrations, and the triage that keeps dashboards honest.',
+      strip:[['3.1B','on-chain rows in production'],['5/5','migrations parity-checked before cutover'],['16','live cloud calls cut from every test run'],['30×','vendor cost increase avoided']],
+      order:['pm','migrate','kalshi','vendor','social'],title:'Pipelines, migrations and data quality.'},
+  markets:{h:'I turn market and audience data into decisions people act on.',
+      s:'<b>Client research at The Tie Labs:</b> event studies, liquidity benchmarks and audience analytics for exchanges, foundations and token teams, each ending in a concrete recommendation.',
+      strip:[['+225%','volume a listing added, not cannibalized'],['18–58%','of airdropped tokens gone in 2 weeks'],['2×','median engagement from long posts'],['56–73%','of one token’s moves its own, not its sector']],
+      order:['liquidity','mansa','listing','kpi','airdrop','hype','threads'],title:'Research that ended in a decision.'}
+};
+const W={
+  tagger:{lane:'Applied AI',t:'Replaced a production tagger nobody had checked',
+    p:'Pre-registered evals with dual-model gold labels (κ 0.86) and 205 blind human adjudications. The typed classifier hit 95.3% precision at about a third of gpt-4o-mini’s cost.',
+    o:'It still missed its own retention bar, so it went to shadow mode instead of production.',
+    n:{from:'54.5%',to:'95.3%',l:'tagger precision'}},
+  reviewer:{lane:'Applied AI',t:'Rebuilt an AI code reviewer, graded on 309 real PRs',
+    p:'A commit-pinned replay harness over pull requests humans had already reviewed turned every prompt change into a measured change.',
+    o:'It caught 7 verified defects human reviewers missed, including a wrong MERGE key and a watermark that silently skipped backfills.',
+    n:{to:'7',l:'bugs humans missed'}},
+  autodash:{lane:'Applied AI',t:'A dashboard generator that can’t make up numbers',
+    p:'Plain-English question in, interactive dashboard out. Built as a compiler, not an agent: LLMs handle only intent, narrative and story structure, and every narrated number must trace to a computed result.',
+    o:'576 commits in about six weeks. Shelved in a strategy shift to agent-first workflows; its grounding ideas carried into later work.',
+    n:{to:'0',l:'untraced numbers allowed'}},
+  stories:{lane:'Applied AI',t:'Narrative intelligence with go/no-go gates set first',
+    p:'Initiated and led an R&D product that tracks market narratives. Eval harness with LLM judges, pre-registered labeling and an entity-resolution gold set.',
+    o:'Gates before build: stance macro-F1 ≥ 0.80, entity-resolution precision ≥ 0.90 and recall ≥ 0.85.',
+    n:{to:'504',l:'of 695 commits'}},
+  sei:{lane:'Applied AI · team',t:'Contributor scoring that throws out the spam first',
+    p:'An LLM-assisted pipeline over ~265K tweets: text-similarity spam removal, GPT sentiment scoring, and decay-weighted consistency and influence.',
+    o:'About 10K spam accounts removed before ranking, giving the client a defensible list for community targeting.',
+    n:{to:'~10K',l:'spam accounts removed'}},
+  pm:{lane:'Data engineering',t:'Prediction-market data at scale',
+    p:'REST and WebSocket ingestion for Polymarket, Kalshi and Opinion Labs on a 15-minute refresh, rebuilding candles and open interest from raw on-chain events.',
+    o:'~11M markets and 3.1B+ on-chain event rows in production, feeding the company’s prediction-market dashboard.',
+    n:{to:'3.1B',l:'on-chain rows'}},
+  migrate:{lane:'Data engineering',t:'Five pipeline migrations, each proven first',
+    p:'Twitter/X, prediction markets, CoinDesk, CME futures and CFTC data moved onto Prefect, Coiled and SingleStore behind a legacy-vs-migrated parity harness.',
+    o:'Fixed a production deadlock and removed 16 live cloud calls from every test run along the way.',
+    n:{to:'5/5',l:'cutovers parity-checked'}},
+  kalshi:{lane:'Data engineering',t:'A 10× spike that wasn’t a bug',
+    p:'Kalshi event counts jumped about 10×. Integrity checks cleared the pipeline (0 duplicate IDs), then segmentation found the cause: a sports-parlay launch.',
+    o:'Parlays were 91% of events but 1.7% of volume, so the dashboard’s count KPIs were segmented instead of headlining a fake boom.',
+    n:{to:'1.7%',l:'of volume from 91% of events'}},
+  vendor:{lane:'Data engineering',t:'Kept a vendor’s “simpler” plan from costing 30×',
+    p:'Modeled the social-data vendor’s new per-account pricing against real usage across 2,596 tracked accounts.',
+    o:'Only 7 accounts cleared break-even, so the team kept per-tweet pricing ($85 vs $2,596 a month) and pruned 730 dormant accounts.',
+    n:{to:'30×',l:'cost increase avoided'}},
+  social:{lane:'Data engineering',t:'Social ingestion for 3,000+ accounts',
+    p:'Twitter/X ingestion across 3,000+ accounts and 500+ keywords with multi-vendor failover, plus full account histories updated through the day.',
+    o:'Became a core piece of the company’s data infrastructure.',
+    n:{to:'716M',l:'stat rows'}},
+  liquidity:{lane:'Markets & growth · team',t:'Where to put a new chain’s launch liquidity',
+    p:'A 7-chain benchmark of pool depth, volume-to-TVL turnover and stablecoin mix, using medians because one outlier made the mean useless (479.7% vs 42.66%).',
+    o:'The client concentrated launch liquidity in native-token/USDC pools on its two DEXs, citing the analysis.',
+    n:{to:'~$8M',l:'median native/USDC pool'}},
+  mansa:{lane:'Markets & growth',t:'Posting when the audience is actually awake',
+    p:'Estimated when a DeFi protocol’s followers were online from their geography, then checked it against impressions for the client and 8 comparable accounts.',
+    o:'The account posted 8AM–8PM ET while its large Asian and African audience was offline. Recommended re-timing to audience uptime, posting on weekends, and 5–6 posts a day.',
+    n:{to:'5–6',l:'posts a day, re-timed'}},
+  listing:{lane:'Markets & growth',t:'What a tier-1 exchange listing actually buys',
+    p:'A 12-token event study for a token already on six exchanges, offered a listing at ~0.35% dilution.',
+    o:'No price pop (−12% at D+30), but volume was additive: +225% total, +69% on other venues, 153% more depth. The sales pitch moved to execution quality.',
+    n:{to:'+225%',l:'volume, additive'}},
+  kpi:{lane:'Markets & growth',t:'Picking the social metrics worth tracking',
+    p:'A 25-account study scoring each engagement metric on stability and on its link to follower growth.',
+    o:'Impressions and likes per follower became the north-star KPIs, and the framework was reused across later client engagements.',
+    n:{to:'25',l:'accounts studied'}},
+  threads:{lane:'Markets & growth',t:'Threads vs long posts',
+    p:'Compared first and follow-on thread tweets using per-impression engagement to separate reach from content quality.',
+    o:'Follow-ons weren’t worse, just unseen. Long single posts drew over 2× median engagement, so I recommended switching to long-form.',
+    n:{to:'2×',l:'median engagement'}},
+  airdrop:{lane:'Markets & growth · team',t:'Whether an airdrop was worth it',
+    p:'Event studies of three major airdrops plus a retention estimate from exchange inflows.',
+    o:'18–58% of airdropped tokens left within two weeks and usage stayed flat. The recommendation was no airdrop, and the client moved toward staked-token rewards.',
+    n:{to:'18–58%',l:'exited in two weeks'}},
+  hype:{lane:'Markets & growth',t:'A basket of one',
+    p:'A factor decomposition of one token’s +221% run against a market down 31%, written as distributable research.',
+    o:'56–73% of its variance was idiosyncratic, and its supposed sector didn’t hold together once the market was removed.',
+    n:{to:'+221%',l:'vs a market −31%'}}
+};
+
+/* ---------------- render ---------------- */
+const $=id=>document.getElementById(id);
+function card(id){const c=W[id];const n=c.n;
+  const num=n.from?`<div class="num"><div class="pair"><s>${n.from}</s><b>${n.to}</b></div><span class="mono">${n.l}</span></div>`
+                   :`<div class="num"><b>${n.to}</b><span class="mono">${n.l}</span></div>`;
+  return `<article class="case"><div><h3>${c.t}</h3><p>${c.p}</p><p class="out">${c.o}</p><p class="mono tag"><span><i>■</i> ${c.lane}</span></p></div>${num}</article>`}
+function mini(id){const c=W[id];return `<div><span class="mono">${c.lane}</span><h4>${c.t}</h4><p>${c.n.to} · ${c.n.l}</p></div>`}
+let io;
+function watch(){io?.disconnect();
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.num').forEach(e=>e.classList.add('seen'));return}
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.6});
+  document.querySelectorAll('.num').forEach(e=>io.observe(e))}
+function render(lane,anim){
+  const L=LANES[lane]||LANES.all;
+  document.querySelectorAll('.lanes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lane===lane));
+  const swap=()=>{$('headline').innerHTML=L.h;$('sub').innerHTML=L.s;$('headline').classList.remove('swap');$('sub').classList.remove('swap')};
+  if(anim){$('headline').classList.add('swap');$('sub').classList.add('swap');setTimeout(swap,220)}else swap();
+  $('strip').innerHTML=L.strip.map(([b,s])=>`<div><b>${b}</b><span class="mono">${s}</span></div>`).join('');
+  $('workTitle').textContent=L.title;
+  $('workNote').textContent=lane==='all'?'Pick a lane above to see the work for one kind of role first.':'The rest of my work is below, one click away.';
+  $('cases').innerHTML=L.order.map(card).join('');
+  const rest=Object.keys(W).filter(k=>!L.order.includes(k));
+  $('mini').innerHTML=rest.map(mini).join('');
+  $('moreSummary').textContent=`More work (${rest.length})`;
+  $('moreWrap').style.display=rest.length?'':'none';
+  watch();
+}
+// lane comes from #ai / #data / #markets (or ?lane= as a fallback)
+const fromUrl=()=>{const h=location.hash.slice(1);if(LANES[h])return h;const q=new URLSearchParams(location.search).get('lane');return LANES[q]?q:'all'};
+let lane=fromUrl();
+render(lane,false);
+document.querySelectorAll('.lanes button').forEach(b=>b.addEventListener('click',()=>{
+  lane=b.dataset.lane; render(lane,!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  try{history.replaceState(null,'',lane==='all'?location.pathname:'#'+lane)}catch(e){}}));
+addEventListener('hashchange',()=>{const l=fromUrl();if(l!==lane){lane=l;render(lane,true)}});
+
+/* ---------------- hero flow ---------------- */
+(function(){
+  const c=$('flow'), x=c.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css=getComputedStyle(document.documentElement);
+  const fade=css.getPropertyValue('--fade').trim();
+  const hex=css.getPropertyValue('--accent').trim().replace('#','');
+  const acc=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)).join(',');
+  const txt=document.documentElement.classList.contains('warm')?'241,236,227':'236,235,231';
+  let W_,H,P=[],dpr=Math.min(devicePixelRatio||1,2);
+  function size(){W_=c.clientWidth;H=c.clientHeight;c.width=W_*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);seed()}
+  function seed(){P=[];const n=Math.round(W_*H/650);for(let i=0;i<n;i++)P.push({t:Math.random(),lane:Math.random()*2-1,s:.0006+Math.random()*.0014,hot:Math.random()<.04})}
+  function y(p){const pinch=Math.exp(-Math.pow((p.t-.58)/.12,2));const spread=H*.36*(1-.88*pinch);return H*.42+p.lane*spread+Math.sin(p.t*9+p.lane*4)*6*(1-pinch)}
+  function draw(){
+    x.fillStyle=`rgba(${fade},0.22)`;x.fillRect(0,0,W_,H);
+    for(const p of P){
+      if(!still){p.t+=p.s;if(p.t>1){p.t=0;p.lane=Math.random()*2-1}}
+      const px=p.t*W_, py=y(p), a=Math.min(1,p.t*6,(1-p.t)*6);
+      x.fillStyle=p.hot?`rgba(${acc},${a})`:`rgba(${txt},${a*.6})`;
+      x.fillRect(px,py,p.hot?2.4:1.6,p.hot?2.4:1.6);
+    }
+    if(!still)requestAnimationFrame(draw);
+  }
+  addEventListener('resize',size);size();
+  if(still){for(let i=0;i<40;i++)draw()}else draw();
+})();
+</script>
+</body>
+</html>
