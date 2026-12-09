@@ -1,0 +1,11 @@
+---
+// Stand-in until the chart system lands in phase 3.
+interface Props { label?: string }
+const { label = 'Chart goes here' } = Astro.props;
+---
+<div class="ph mono" role="img" aria-label={label}>{label}</div>
+
+<style>
+  .ph { aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; padding: 16px;
+    background: repeating-linear-gradient(135deg, var(--bg2) 0 10px, var(--bg) 10px 20px); color: var(--faint); }
+</style>

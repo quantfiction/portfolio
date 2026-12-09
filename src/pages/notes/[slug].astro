@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DraftBadge from '../../components/DraftBadge.astro';
+import { listed, formatDate } from '../../lib/content';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const notes = await listed('notes');
+  return notes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary}>
+  <article class="w note">
+    <p class="mono kicker"><a href="/notes">Notes</a><span aria-hidden="true">·</span><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time><DraftBadge status={d.status} /></p>
+    <h1>{d.title}</h1>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .note { padding-top: 48px; }
+  .kicker { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .kicker a:hover { color: var(--text); }
+  h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.08; margin: 18px 0 32px; max-width: 24ch; }
+</style>

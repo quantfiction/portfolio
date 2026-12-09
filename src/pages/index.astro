@@ -1,5 +1,50 @@
 ---
-// Temporary home: identical to today's site until the new home lands in phase 2.
-import RecordPage from '../views/RecordPage.astro';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import HeroFlow from '../components/HeroFlow.astro';
+import PieceCard from '../components/PieceCard.astro';
+import NoteList from '../components/NoteList.astro';
+import { listed } from '../lib/content';
+
+const pieces = (await listed('work')).slice(0, 4);
+const notes = (await listed('notes')).slice(0, 3);
 ---
-<RecordPage />
+<Base>
+  <header class="hero" slot="hero">
+    <HeroFlow />
+    <Nav />
+    <div class="w hc">
+      <h1>I turn ambiguous data questions into <span>decisions</span>, and build the systems that keep them correct.</h1>
+      <p class="sub">Data pipelines, AI agents and charts. Below is the work, each piece with its scope stated up front. <a href="/record">The full record</a> is one click away.</p>
+    </div>
+  </header>
+
+  <div class="w">
+    <section class="s" id="work">
+      <header><p class="mono">01 — Work</p><h2>Things I built, and what I learned.</h2><p><a class="more" href="/work">All work →</a></p></header>
+      {pieces.length > 0
+        ? <div class="grid">{pieces.map((entry) => <PieceCard entry={entry} />)}</div>
+        : <p class="dim">First pieces are on the way.</p>}
+    </section>
+
+    <section class="s" id="notes">
+      <header><p class="mono">02 — Notes</p><h2>Build log.</h2><p><a class="more" href="/notes">All notes →</a></p></header>
+      {notes.length > 0 ? <NoteList notes={notes} /> : <p class="dim">Nothing here yet.</p>}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero { position: relative; min-height: 86vh; display: flex; flex-direction: column; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(var(--fade), .9) 0, rgba(var(--fade), .55) 45%, rgba(var(--fade), 0) 72%); }
+  .hc { width: 100%; position: relative; z-index: 2; margin-top: auto; padding-bottom: 64px; }
+  h1 { font-weight: 600; font-size: clamp(40px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -.045em; max-width: 20ch; }
+  h1 span { color: var(--accent); }
+  .sub { max-width: 54ch; color: var(--dim); margin-top: 28px; font-size: 18px; }
+  .sub a { color: var(--text); border-bottom: 1px solid var(--accent); }
+  .s:first-child { border-top: 0; }
+  .more { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .hero { min-height: 78vh; } }
+</style>

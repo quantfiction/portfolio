@@ -1,0 +1,56 @@
+---
+// Particle field from the original site: points stream left to right and pinch
+// through a narrow band, like noisy data passing a check. Respects reduced motion.
+---
+<canvas class="flow" data-flow aria-hidden="true"></canvas>
+
+<style>
+  .flow { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>
+
+<script>
+  for (const c of document.querySelectorAll<HTMLCanvasElement>('canvas[data-flow]')) {
+    const x = c.getContext('2d');
+    if (!x) continue;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const css = getComputedStyle(document.documentElement);
+    const fade = css.getPropertyValue('--fade').trim();
+    const hex = css.getPropertyValue('--accent').trim().replace('#', '');
+    const acc = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',');
+    const txt = '241,236,227';
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    type P = { t: number; lane: number; s: number; hot: boolean };
+    let W = 0, H = 0, ps: P[] = [];
+    const seed = () => {
+      ps = [];
+      const n = Math.round((W * H) / 650);
+      for (let i = 0; i < n; i++) ps.push({ t: Math.random(), lane: Math.random() * 2 - 1, s: 0.0006 + Math.random() * 0.0014, hot: Math.random() < 0.04 });
+    };
+    const size = () => {
+      W = c.clientWidth; H = c.clientHeight;
+      c.width = W * dpr; c.height = H * dpr;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+    };
+    const y = (p: P) => {
+      const pinch = Math.exp(-Math.pow((p.t - 0.58) / 0.12, 2));
+      const spread = H * 0.36 * (1 - 0.88 * pinch);
+      return H * 0.42 + p.lane * spread + Math.sin(p.t * 9 + p.lane * 4) * 6 * (1 - pinch);
+    };
+    const draw = () => {
+      x.fillStyle = `rgba(${fade},0.22)`;
+      x.fillRect(0, 0, W, H);
+      for (const p of ps) {
+        if (!still) { p.t += p.s; if (p.t > 1) { p.t = 0; p.lane = Math.random() * 2 - 1; } }
+        const a = Math.min(1, p.t * 6, (1 - p.t) * 6);
+        x.fillStyle = p.hot ? `rgba(${acc},${a})` : `rgba(${txt},${a * 0.6})`;
+        const r = p.hot ? 2.4 : 1.6;
+        x.fillRect(p.t * W, y(p), r, r);
+      }
+      if (!still) requestAnimationFrame(draw);
+    };
+    addEventListener('resize', size);
+    size();
+    if (still) { for (let i = 0; i < 40; i++) draw(); } else draw();
+  }
+</script>

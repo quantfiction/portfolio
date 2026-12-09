@@ -1,0 +1,9 @@
+---
+interface Props { status: 'draft' | 'published' }
+const { status } = Astro.props;
+---
+{status === 'draft' && <span class="mono draft">Draft · dev only</span>}
+
+<style>
+  .draft { color: var(--accent-ink); background: var(--accent); padding: 2px 7px; border-radius: 2px; font-size: 10.5px; white-space: nowrap; }
+</style>

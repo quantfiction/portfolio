@@ -1,0 +1,47 @@
+---
+// A numbered figure: the title states the takeaway, the chart goes in the slot,
+// and `why` explains the encoding choice. The note sits in the margin on wide
+// screens and collapses under the chart on phones.
+interface Props {
+  n: number;
+  title: string;
+  why: string;
+  source?: string;
+}
+const { n, title, why, source } = Astro.props;
+---
+<figure class="fig">
+  <div class="main">
+    <figcaption>
+      <span class="mono">Fig. {n}</span>
+      <span class="title">{title}</span>
+    </figcaption>
+    <div class="plot"><slot /></div>
+    {source && <p class="mono source">Source: {source}</p>}
+    <details class="why-inline">
+      <summary class="mono">Why this chart</summary>
+      <p>{why}</p>
+    </details>
+  </div>
+  <aside class="why-side">
+    <p class="mono">Why this chart</p>
+    <p>{why}</p>
+  </aside>
+</figure>
+
+<style>
+  .fig { margin: 2.6em 0; display: grid; grid-template-columns: minmax(0, var(--measure)) 220px; gap: 32px; }
+  figcaption { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .title { font-size: 19px; font-weight: 500; letter-spacing: -.015em; line-height: 1.3; color: var(--text); }
+  .plot { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .source { margin-top: 10px; font-size: 10.5px; color: var(--faint); }
+  .why-side { border-left: 2px solid var(--accent); padding-left: 14px; align-self: start; margin-top: 40px; }
+  .why-side p:last-child, .why-inline p { color: var(--dim); font-size: 14px; line-height: 1.55; margin-top: 8px; }
+  .why-inline { display: none; margin-top: 12px; }
+  .why-inline summary { cursor: pointer; color: var(--accent); }
+  @media (max-width: 1100px) {
+    .fig { grid-template-columns: 1fr; }
+    .why-side { display: none; }
+    .why-inline { display: block; }
+  }
+</style>

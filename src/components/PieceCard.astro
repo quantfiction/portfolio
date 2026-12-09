@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/content';
+import DraftBadge from './DraftBadge.astro';
+
+interface Props { entry: CollectionEntry<'work'> }
+const { entry } = Astro.props;
+const d = entry.data;
+---
+<a class="card" href={`/work/${entry.id}/`}>
+  <div class="meta mono">
+    <span>{d.kind}</span>
+    <span>{formatDate(d.date)}</span>
+  </div>
+  <h3>{d.title}</h3>
+  <p>{d.summary}</p>
+  {d.stat && (
+    <p class="stat"><b>{d.stat.value}</b><span class="mono">{d.stat.label}</span></p>
+  )}
+  <div class="ft mono">
+    <span>{d.scope}</span>
+    <DraftBadge status={d.status} />
+  </div>
+</a>
+
+<style>
+  .card { background: var(--bg); padding: 28px; display: flex; flex-direction: column; min-height: 280px; transition: background .2s; }
+  .card:hover { background: var(--bg2); }
+  .card:hover h3 { color: var(--accent); }
+  .meta { display: flex; justify-content: space-between; gap: 12px; }
+  h3 { font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; margin-top: 16px; transition: color .2s; }
+  p { color: var(--dim); font-size: 15px; margin-top: 12px; }
+  .stat { margin-top: 20px; color: var(--text); display: flex; align-items: baseline; gap: 10px; }
+  .stat b { font-weight: 500; font-size: 34px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .ft { margin-top: auto; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+</style>

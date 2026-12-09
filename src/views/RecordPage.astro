@@ -1,3 +1,8 @@
+---
+// Original single-page site, kept as the full record at /record.
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+---
 <!DOCTYPE html>
 <html lang="en" class="warm">
 <head>
@@ -5,13 +10,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brian Blandin — Data & AI Engineer</title>
 <meta name="description" content="Brian Blandin builds data and AI systems, and makes sure the numbers they produce hold up. Applied AI, data engineering, and markets & growth research.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style is:global>
   :root{
     --accent:#8f9bff; --accent-ink:#0c0d1f; --accent-dim:rgba(143,155,255,.14);
-    --sans:"Geist", system-ui, sans-serif; --mono:"Geist Mono", ui-monospace, monospace;
+    --sans:"Geist Variable","Geist", system-ui, sans-serif; --mono:"Geist Mono Variable","Geist Mono", ui-monospace, monospace;
   }
   html.cool{--bg:#0a0b0d;--bg2:#111317;--bg3:#16191e;--line:#22252b;--text:#ecebe7;--dim:#8d8f95;--faint:#5a5d64;--fade:10,11,13}
   html.warm{--bg:#12100d;--bg2:#1a1713;--bg3:#211d18;--line:#2d2822;--text:#f1ece3;--dim:#9c9488;--faint:#675f55;--fade:18,16,13}
@@ -141,7 +143,7 @@
 <header class="hero">
   <canvas id="flow" aria-hidden="true"></canvas>
   <div class="w top">
-    <span class="mono" style="color:var(--text)">Brian Blandin</span>
+    <a class="mono" href="/" style="color:var(--text)">Brian Blandin</a>
     <nav class="mono"><a href="#work">Work</a><a href="#how">How I work</a><a href="#projects">Projects</a><a href="#record">Record</a></nav>
   </div>
   <div class="w hc">

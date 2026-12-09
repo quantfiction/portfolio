@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+// TODO(Brian): headshot at public/headshot.jpg, resume at public/resume.pdf.
+---
+<Base title="About" description="About Brian Blandin, data and AI engineer.">
+  <div class="w about">
+    <div class="photo" role="img" aria-label="Headshot placeholder"><span class="mono">Headshot</span></div>
+    <div>
+      <p class="mono">About</p>
+      <h1>Brian Blandin</h1>
+      <ul>
+        <li>Data and AI engineer. I turn ambiguous data questions into decisions, and build the systems that keep them correct.</li>
+        <li>Nearly five years at The Tie, a market-data company: LLM products and their evals, pipelines that move billions of rows, and client research that ended in decisions.</li>
+        <li>Seven years at General Motors before that, where I doubled a truck-axle line's throughput.</li>
+        <li>M.S. in Data Science (Indiana University), B.S. in Mechanical Engineering (University of Dayton).</li>
+      </ul>
+      <p class="links mono">
+        <a href="/resume.pdf">Resume (PDF) ↗</a>
+        <a href="/record">Full record →</a>
+        <a href="mailto:brian.blandin@gmail.com">Email →</a>
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about { display: grid; grid-template-columns: 280px 1fr; gap: 56px; padding-top: 48px; align-items: start; }
+  .photo { aspect-ratio: 4 / 5; background: var(--bg2); border: 1px solid var(--line); display: grid; place-items: center; }
+  h1 { font-size: clamp(38px, 5vw, 64px); font-weight: 600; letter-spacing: -.045em; line-height: 1.02; margin-top: 16px; }
+  ul { list-style: none; margin-top: 28px; max-width: 60ch; }
+  li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--dim); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  .links { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px; }
+  .links a { color: var(--accent); }
+  @media (max-width: 860px) {
+    .about { grid-template-columns: 1fr; gap: 28px; }
+    .photo { width: 160px; }
+  }
+</style>

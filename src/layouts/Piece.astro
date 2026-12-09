@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import DraftBadge from '../components/DraftBadge.astro';
+import { formatDate } from '../lib/content';
+import '../styles/prose.css';
+
+interface Props { entry: CollectionEntry<'work'> }
+const { entry } = Astro.props;
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary}>
+  <article class="w piece">
+    <header class="head">
+      <p class="mono kicker">
+        <span>{d.kind}</span><span aria-hidden="true">·</span><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+        <DraftBadge status={d.status} />
+      </p>
+      <h1>{d.title}</h1>
+      <p class="summary">{d.summary}</p>
+      <dl class="scope mono">
+        <div><dt>Scope</dt><dd>{d.scope}</dd></div>
+        {d.tags.length > 0 && <div><dt>Tags</dt><dd>{d.tags.join(' · ')}</dd></div>}
+      </dl>
+    </header>
+    <div class="prose body">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .piece { padding-top: 48px; }
+  .head { max-width: 900px; padding-bottom: 40px; border-bottom: 1px solid var(--line); margin-bottom: 48px; }
+  .kicker { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: clamp(38px, 5.2vw, 68px); font-weight: 600; letter-spacing: -.045em; line-height: 1.02; margin-top: 20px; }
+  .summary { font-size: 20px; color: var(--dim); margin-top: 20px; max-width: 58ch; line-height: 1.5; }
+  .scope { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 28px; }
+  .scope dt { color: var(--faint); }
+  .scope dd { color: var(--text); margin-top: 4px; text-transform: none; letter-spacing: .02em; }
+</style>

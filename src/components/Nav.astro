@@ -1,0 +1,31 @@
+---
+const links = [
+  { href: '/work', label: 'Work' },
+  { href: '/notes', label: 'Notes' },
+  { href: '/lab', label: 'Lab' },
+  { href: '/about', label: 'About' },
+  { href: '/record', label: 'Record' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="w top">
+  <a class="mono name" href="/">Brian Blandin</a>
+  <nav class="mono" aria-label="Main">
+    {links.map((l) => (
+      <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 28px; padding-bottom: 28px; position: relative; z-index: 2; }
+  .name { color: var(--text); }
+  nav { display: flex; gap: 28px; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--text); }
+  nav a[aria-current='page'] { box-shadow: 0 1px 0 var(--accent); }
+  @media (max-width: 860px) {
+    .top { flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 20px; padding-bottom: 20px; }
+    nav { gap: 18px; overflow-x: auto; max-width: 100%; }
+  }
+</style>
