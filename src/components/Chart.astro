@@ -1,0 +1,62 @@
+---
+// An interactive chart. Renders an empty frame at build time; the chart module
+// (and Observable Plot with it) loads only when the frame scrolls into view,
+// so pages without charts ship no chart code. Redraws when its width changes.
+interface Props {
+  /** Key in the registry below, e.g. "funding". */
+  name: string;
+  /** JSON file under /public, e.g. "/data/funding.json". */
+  data: string;
+  /** One-sentence description for screen readers. */
+  label: string;
+}
+const { name, data, label } = Astro.props;
+---
+<div class="chart" data-chart={name} data-src={data} aria-label={label} role="group">
+  <noscript><p class="mono">This chart needs JavaScript. The data is at <a href={data}>{data}</a>.</p></noscript>
+</div>
+
+<style>
+  .chart { min-height: 260px; position: relative; }
+  .chart :global(svg) { display: block; max-width: 100%; height: auto; }
+  .chart :global(.err) { color: var(--faint); font-size: 12px; padding: 24px 0; }
+</style>
+
+<script>
+  const registry: Record<string, () => Promise<{ render: (data: any, width: number) => Element }>> = {
+    funding: () => import('../charts/funding'),
+  };
+
+  async function mount(el: HTMLElement) {
+    const load = registry[el.dataset.chart!];
+    if (!load) return;
+    try {
+      const [mod, data] = await Promise.all([load(), fetch(el.dataset.src!).then((r) => r.json())]);
+      let last = 0;
+      const draw = () => {
+        const w = Math.round(el.clientWidth);
+        if (!w || w === last) return;
+        last = w;
+        el.replaceChildren(mod.render(data, w));
+      };
+      draw();
+      let timer = 0;
+      new ResizeObserver(() => { clearTimeout(timer); timer = window.setTimeout(draw, 120); }).observe(el);
+    } catch (e) {
+      const p = document.createElement('p');
+      p.className = 'err mono';
+      p.textContent = 'Chart failed to load.';
+      el.replaceChildren(p);
+      console.error(e);
+    }
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      mount(e.target as HTMLElement);
+    }
+  }, { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('[data-chart]').forEach((el) => io.observe(el));
+</script>

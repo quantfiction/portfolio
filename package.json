@@ -13,6 +13,7 @@
     "@astrojs/mdx": "^8.1.6",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
+    "@observablehq/plot": "^0.6.19",
     "astro": "7.4.14"
   }
 }

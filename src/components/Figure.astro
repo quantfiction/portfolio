@@ -7,8 +7,10 @@ interface Props {
   title: string;
   why: string;
   source?: string;
+  /** Method, base date or time zone; shown after the source. */
+  note?: string;
 }
-const { n, title, why, source } = Astro.props;
+const { n, title, why, source, note } = Astro.props;
 ---
 <figure class="fig">
   <div class="main">
@@ -17,7 +19,7 @@ const { n, title, why, source } = Astro.props;
       <span class="title">{title}</span>
     </figcaption>
     <div class="plot"><slot /></div>
-    {source && <p class="mono source">Source: {source}</p>}
+    {(source || note) && <p class="mono source">{source && <>Source: {source}.</>} {note}</p>}
     <details class="why-inline">
       <summary class="mono">Why this chart</summary>
       <p>{why}</p>
