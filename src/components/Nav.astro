@@ -1,13 +1,21 @@
 ---
+import { listed } from '../lib/content';
+import { ready, recordPath } from '../lib/site';
+
+// Work and Notes appear once they have something to show (drafts count in dev).
+const hasWork = (await listed('work')).length > 0;
+const hasNotes = (await listed('notes')).length > 0;
+
 const links = [
-  { href: '/work', label: 'Work' },
-  { href: '/notes', label: 'Notes' },
-  { href: '/lab', label: 'Lab' },
-  { href: '/about', label: 'About' },
-  { href: '/record', label: 'Record' },
-];
+  hasWork && { href: '/work', label: 'Work' },
+  hasNotes && { href: '/notes', label: 'Notes' },
+  ready.lab && { href: '/lab', label: 'Lab' },
+  ready.about && { href: '/about', label: 'About' },
+  { href: recordPath, label: 'Record' },
+].filter((l): l is { href: string; label: string } => Boolean(l));
+
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+const isCurrent = (href: string) => href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
 <header class="w top">
   <a class="mono name" href="/">Brian Blandin</a>

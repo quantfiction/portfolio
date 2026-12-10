@@ -1,5 +1,5 @@
 ---
-// Original single-page site, kept as the full record at /record.
+// The full one-page record. Serves as the home page until published pieces exist.
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 ---
@@ -9,7 +9,7 @@ import '@fontsource-variable/geist-mono';
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brian Blandin — Data & AI Engineer</title>
-<meta name="description" content="Brian Blandin builds data and AI systems, and makes sure the numbers they produce hold up. Applied AI, data engineering, and markets & growth research.">
+<meta name="description" content="Brian Blandin makes AI systems you can trust with real decisions: evals with bars set before results, and numbers that trace back to the data. Applied AI, data engineering, and markets & growth research.">
 <style is:global>
   :root{
     --accent:#8f9bff; --accent-ink:#0c0d1f; --accent-dim:rgba(143,155,255,.14);
@@ -153,9 +153,9 @@ import '@fontsource-variable/geist-mono';
       <button data-lane="data" aria-pressed="false">Data engineering</button>
       <button data-lane="markets" aria-pressed="false">Markets &amp; growth</button>
     </div>
-    <h1 id="headline">I build data and AI systems, and make sure the numbers hold up.</h1>
+    <h1 id="headline">I make AI systems you can trust with real decisions.</h1>
     <div class="meta">
-      <p id="sub"><b>Nearly five years at The Tie,</b> a market-data company, shipping LLM products, pipelines that move billions of rows, and research that changed client decisions. Before that, seven years at General Motors.</p>
+      <p id="sub"><b>Evals with bars set before results, and numbers that trace back to the data.</b> Nearly five years at The Tie, a market-data company, shipping LLM products, pipelines that move billions of rows, and research that changed client decisions. Before that, seven years at General Motors.</p>
       <a class="cta" href="mailto:brian.blandin@gmail.com">brian.blandin@gmail.com <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -228,8 +228,8 @@ import '@fontsource-variable/geist-mono';
 <script is:inline>
 /* ---------------- content ---------------- */
 const LANES={
-  all:{h:'I build data and AI systems, and make sure the numbers hold up.',
-       s:'<b>Nearly five years at The Tie,</b> a market-data company, shipping LLM products, pipelines that move billions of rows, and research that changed client decisions. Before that, seven years at General Motors.',
+  all:{h:'I make AI systems you can trust with real decisions.',
+       s:'<b>Evals with bars set before results, and numbers that trace back to the data.</b> Nearly five years at The Tie, a market-data company, shipping LLM products, pipelines that move billions of rows, and research that changed client decisions. Before that, seven years at General Motors.',
        strip:[['3.1B','on-chain rows in production'],['54.5→95.3%','tagger precision after evals'],['7','bugs caught that human review missed'],['30×','vendor cost increase avoided']],
        order:['tagger','pm','mansa','liquidity','reviewer','listing','autodash','migrate'],title:'Things I built, and what they changed.'},
   ai:{h:'I ship LLM products, and the evals that decide if they’re ready.',
