@@ -1,4 +1,118 @@
 ---
-import RecordPage from '../views/RecordPage.astro';
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import HeroFlow from '../components/HeroFlow.astro';
+import FlagshipCard from '../components/FlagshipCard.astro';
+import WritingList from '../components/WritingList.astro';
+import { listed } from '../lib/content';
+
+// Flagships: pieces marked `featured: true`, from work and writing alike, newest first.
+const work = await listed('work');
+const writing = await listed('writing');
+const flagships = [...work, ...writing]
+  .filter((e) => e.data.featured)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const moreWriting = writing.filter((e) => !e.data.featured).slice(0, 3);
+
+// Side projects that aren't flagships yet. Argus graduated to a flagship.
+const projects = [
+  { name: 'lifecycle', stack: 'Python', href: 'https://github.com/quantfiction/lifecycle',
+    blurb: 'A deterministic state machine that takes coding agents from a rough plan to reviewed code, with parallel worktrees and resumable runs.' },
+  { name: '57 agent skills', stack: 'Claude Code · Codex', href: 'https://github.com/quantfiction',
+    blurb: "Skills that hold agent-written code to a senior engineer's standard: testing, refactoring, PostgreSQL performance, deployment safety." },
+];
+
+// Link the resume only once the PDF is actually in public/.
+const hasResume = existsSync(new URL('../../public/resume.pdf', import.meta.url));
 ---
-<RecordPage />
+<Base description="Brian Blandin makes AI systems you can trust with real decisions: evals with bars set before results, and numbers that trace back to the data.">
+  <header class="hero" slot="hero">
+    <HeroFlow />
+    <Nav />
+    <div class="w hc">
+      <h1>I make AI systems you can trust with real decisions.</h1>
+      <div class="meta">
+        <p><b>Evals with bars set before results, and numbers that trace back to the data.</b> Whatever the subject, the work below holds to that standard.</p>
+        <a class="cta" href="mailto:hello@brianblandin.com">hello@brianblandin.com <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="w">
+    {flagships.length > 0 && (
+      <section class="flagships" id="work" aria-labelledby="flag-h">
+        <p class="mono" id="flag-h">Start here</p>
+        <div class="grid">{flagships.map((entry) => <FlagshipCard entry={entry} />)}</div>
+      </section>
+    )}
+
+    <section class="s" id="projects">
+      <header><p class="mono">Also building</p><h2>On my own time.</h2></header>
+      <div class="projects">
+        {projects.map((p) => (
+          <a class="pr" href={p.href}>
+            <p class="mono">{p.stack}</p>
+            <h3>{p.name}</h3>
+            <p class="blurb">{p.blurb}</p>
+            <span class="mono src">Source ↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {moreWriting.length > 0 && (
+      <section class="s" id="writing">
+        <header><p class="mono">More writing</p><h2>Shorter pieces.</h2><p><a class="more" href="/writing">All writing →</a></p></header>
+        <WritingList entries={moreWriting} />
+      </section>
+    )}
+
+    <section class="s" id="about">
+      <header><p class="mono">About</p><h2>Brian Blandin</h2></header>
+      <div class="about">
+        <p>Nearly five years at The Tie, a market-data company, shipping LLM products and their evals, pipelines that move billions of rows, and research that changed client decisions. Before that, seven years at General Motors, where I doubled a truck-axle line's throughput. M.S. in Data Science from Indiana, B.S. in Mechanical Engineering from Dayton.</p>
+        <p class="links mono">
+          {hasResume && <a href="/resume.pdf">Resume (PDF) ↗</a>}
+          <a href="https://www.linkedin.com/in/brian-blandin">LinkedIn ↗</a>
+          <a href="https://github.com/quantfiction">GitHub ↗</a>
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(var(--fade), .88) 0, rgba(var(--fade), .5) 45%, rgba(var(--fade), 0) 72%); }
+  .hc { width: 100%; position: relative; z-index: 2; margin-top: auto; padding-bottom: 56px; }
+  h1 { font-weight: 600; font-size: clamp(44px, 6.4vw, 90px); line-height: 1; letter-spacing: -.045em; max-width: 19ch; }
+  .meta { display: flex; gap: 56px; margin-top: 34px; align-items: flex-end; flex-wrap: wrap; }
+  .meta p { max-width: 50ch; color: var(--dim); }
+  .meta p b { color: var(--text); font-weight: 500; }
+  .cta { display: inline-flex; gap: 10px; align-items: center; background: var(--accent); color: var(--accent-ink); padding: 14px 22px; font-weight: 600; font-size: 15px; border-radius: 2px; white-space: nowrap; }
+  .cta:hover { filter: brightness(1.1); }
+
+  .flagships { padding: 80px 0; }
+  .flagships .grid { margin-top: 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .flagships .grid > :only-child { grid-column: 1 / -1; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .pr { background: var(--bg); padding: 28px; display: flex; flex-direction: column; transition: background .2s; }
+  .pr:hover { background: var(--bg2); }
+  .pr h3 { font-size: 22px; font-weight: 600; letter-spacing: -.03em; margin-top: 12px; }
+  .pr .blurb { color: var(--dim); font-size: 15px; margin-top: 10px; flex: 1; }
+  .pr .src { color: var(--accent); margin-top: 20px; }
+
+  .more { color: var(--accent); }
+  .about p:first-child { max-width: 60ch; color: var(--dim); font-size: 18px; }
+  .links { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 24px; }
+  .links a { color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .hero { min-height: 86vh; }
+    .flagships { padding: 56px 0; }
+    .flagships .grid, .projects { grid-template-columns: 1fr; }
+  }
+</style>

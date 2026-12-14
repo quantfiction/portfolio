@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/content';
+import DraftBadge from './DraftBadge.astro';
+
+// A featured piece on the home page: either a work case study or a writing piece.
+interface Props { entry: CollectionEntry<'work'> | CollectionEntry<'writing'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const href = `/${entry.collection}/${entry.id}/`;
+const kind = entry.collection === 'work' ? (entry as CollectionEntry<'work'>).data.kind : 'analysis';
+---
+<a class="flag" href={href}>
+  <div class="meta mono">
+    <span>{kind}</span>
+    <span>{formatDate(d.date)}</span>
+  </div>
+  <h3>{d.title}</h3>
+  {d.summary && <p>{d.summary}</p>}
+  <div class="ft mono">
+    <span class="go">Read it →</span>
+    <DraftBadge status={d.status} />
+  </div>
+</a>
+
+<style>
+  .flag { background: var(--bg); padding: 36px; display: flex; flex-direction: column; min-height: 320px; transition: background .2s; }
+  .flag:hover { background: var(--bg2); }
+  .flag:hover h3 { color: var(--accent); }
+  .meta { display: flex; justify-content: space-between; gap: 12px; }
+  h3 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; margin-top: 18px; transition: color .2s; }
+  p { color: var(--dim); font-size: 16px; margin-top: 14px; max-width: 52ch; }
+  .ft { margin-top: auto; padding-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .go { color: var(--accent); }
+  @media (max-width: 860px) { .flag { padding: 28px; min-height: 0; } }
+</style>
