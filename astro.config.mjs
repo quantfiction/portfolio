@@ -5,8 +5,11 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   site: 'https://brianblandin.com',
   integrations: [mdx()],
-  // The record is the home page until the new home launches (see src/lib/site.ts).
   redirects: {
+    // The one-page record was retired; its old links land on the home page.
     '/record': '/',
+    // Notes was renamed Writing.
+    '/notes': '/writing',
+    '/notes/[slug]': '/writing/[slug]',
   },
 });

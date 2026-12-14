@@ -1,0 +1,26 @@
+---
+// The legend, inline: a coloured glyph and its meaning, used in a figure's
+// subtitle instead of a legend box. `role` is a colour role from chart-tokens.json;
+// `series` picks a categorical colour instead (e.g. 1 = backup QB orange).
+import tokens from '../lib/chart-tokens.json';
+
+type Role = Exclude<keyof typeof tokens.color, 'series'>;
+interface Props {
+  role?: Role;
+  series?: number;
+  /** ● filled dot, ○ hollow, ◇ diamond, ■ square, ◆ filled diamond. */
+  glyph?: '●' | '○' | '◇' | '■' | '◆';
+  /** Ring the glyph in `subtle`, as muted start dots are on the chart. */
+  ring?: boolean;
+}
+const { role = 'accent', series, glyph = '●', ring = false } = Astro.props;
+const color = series !== undefined ? tokens.color.series[series] : tokens.color[role];
+---
+<span class="sw"><span class:list={['g', { ring }]} style={`color:${color};--ring:${tokens.color.subtle}`} aria-hidden="true">{glyph}</span> <slot /></span>
+
+<style>
+  .sw { white-space: nowrap; display: inline-block; }
+  .sw + :global(.sw) { margin-left: .9em; }
+  .g { font-size: 1.05em; }
+  .ring { -webkit-text-stroke: 1.2px var(--ring); }
+</style>

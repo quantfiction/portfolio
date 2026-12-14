@@ -3,9 +3,9 @@
 // (and Observable Plot with it) loads only when the frame scrolls into view,
 // so pages without charts ship no chart code. Redraws when its width changes.
 interface Props {
-  /** Key in the registry below, e.g. "funding". */
+  /** Key in the registry below, e.g. "same-qbs". */
   name: string;
-  /** JSON file under /public, e.g. "/data/funding.json". */
+  /** JSON file under /public, e.g. "/data/bills-same-qbs.json". */
   data: string;
   /** One-sentence description for screen readers. */
   label: string;
@@ -19,12 +19,22 @@ const { name, data, label } = Astro.props;
 <style>
   .chart { min-height: 260px; position: relative; }
   .chart :global(svg) { display: block; max-width: 100%; height: auto; }
+  .chart :global(.axis-title) { font-size: 13px; color: var(--text); line-height: 1.35; }
+  .chart :global(.axis-title.y) { margin-bottom: 10px; }
+  .chart :global(.axis-title.x) { margin-top: 6px; text-align: center; }
+  .chart :global(.logo-gray) { filter: grayscale(1); }
   .chart :global(.err) { color: var(--faint); font-size: 12px; padding: 24px 0; }
 </style>
 
 <script>
   const registry: Record<string, () => Promise<{ render: (data: any, width: number) => Element }>> = {
-    funding: () => import('../charts/funding'),
+    'same-qbs': () => import('../charts/same-qbs'),
+    'identity-arrows': () => import('../charts/identity-arrows'),
+    'game-bars': () => import('../charts/game-bars'),
+    'swap-history': () => import('../charts/swap-history'),
+    'swap-kept': () => import('../charts/swap-kept'),
+    'backup-defenses': () => import('../charts/backup-defenses'),
+    'play-types': () => import('../charts/play-types'),
   };
 
   async function mount(el: HTMLElement) {

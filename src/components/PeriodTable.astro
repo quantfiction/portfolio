@@ -1,0 +1,76 @@
+---
+// A table with one column per period and one row per measure, rendered at build
+// time. The first column is the reference: every other cell is filled better
+// (positive) or worse (negative) against it, on that row's own scale. Port of
+// football_stuff's charts/qb_form.py::period_table.
+import { cellFill, inkOn } from '../lib/color';
+
+interface Row { key: string; label: string; better: number; reach: number; ftn: boolean; strong: boolean; values: (number | null)[]; text: string[] }
+interface Spec { periods: { span: string; period: string; count: string }[]; groups: { name: string; rows: Row[] }[] }
+interface Props { spec: Spec; caption: string }
+const { spec, caption } = Astro.props;
+const p = spec.periods;
+// A gap opens after the reference column and wherever the span changes.
+const gapBefore = p.map((x, i) => i === 1 || (i > 1 && x.span !== p[i - 1].span));
+const spans = p.reduce<{ span: string; n: number; gap: boolean }[]>((acc, x, i) => {
+  const last = acc[acc.length - 1];
+  if (last && last.span === x.span) last.n++;
+  else acc.push({ span: x.span, n: 1, gap: gapBefore[i] });
+  return acc;
+}, []);
+const cells = (row: Row) => {
+  const ref = row.values[0];
+  const others = row.values.slice(1).filter((v): v is number => v !== null);
+  const reach = Math.max(row.reach, ...(ref === null ? [] : others.map((v) => Math.abs(v - ref))));
+  return row.values.map((v, i) => {
+    const fill = i === 0 || v === null || ref === null ? null : cellFill(v, ref, row.better, reach);
+    return { text: row.text[i].replace('-', '−'), fill, ink: fill ? inkOn(fill) : undefined, gap: gapBefore[i] };
+  });
+};
+---
+<div class="pt-wrap">
+  <table class="pt">
+    <caption class="sr">{caption}</caption>
+    <thead>
+      <tr class="spans">
+        <th></th>
+        {spans.map((s) => <th colspan={s.n} class:list={{ gap: s.gap }}><span>{s.span}</span></th>)}
+      </tr>
+      <tr class="periods">
+        <th></th>
+        {p.map((x, i) => <th scope="col" class:list={{ gap: gapBefore[i] }}>{x.period}<small>{x.count}</small></th>)}
+      </tr>
+    </thead>
+    {spec.groups.map((g) => (
+      <tbody>
+        <tr class="group"><th colspan={p.length + 1} scope="rowgroup">{g.name}</th></tr>
+        {g.rows.map((row) => (
+          <tr class:list={{ strong: row.strong }}>
+            <th scope="row">{row.label.trim()}{row.ftn && '†'}</th>
+            {cells(row).map((cell) => (
+              <td class:list={{ gap: cell.gap }} style={cell.fill ? `background:${cell.fill};color:${cell.ink}` : undefined}>{cell.text}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+</div>
+
+<style>
+  .pt-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pt { border-collapse: separate; border-spacing: 3px; font-size: 13.5px; font-variant-numeric: tabular-nums; min-width: 560px; width: 100%; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* Override the article's table style (mono, uppercase headers, row rules). */
+  .pt th, .pt td { padding: 6px 8px; text-align: center; white-space: nowrap; font-family: var(--sans); text-transform: none; letter-spacing: normal; border-bottom: 0; font-size: inherit; }
+  .pt tbody th { text-align: left; color: var(--dim); font-weight: 400; position: sticky; left: 0; background: var(--bg); padding-left: 12px; }
+  td { color: var(--dim); }
+  .gap { border-left: 14px solid transparent; background-clip: padding-box; }
+  .spans th span { display: block; font-weight: 600; color: var(--text); border-bottom: 1.5px solid var(--dim); padding-bottom: 4px; }
+  .pt .periods th { font-weight: 600; color: var(--text); line-height: 1.2; }
+  .pt .periods small { display: block; font-weight: 400; font-size: 10.5px; color: var(--dim); }
+  .pt .group th { text-align: left; font-size: 11.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); border-bottom: 1.5px solid var(--line); padding: 14px 0 4px; position: static; }
+  .pt .strong th { color: var(--text); font-weight: 650; box-shadow: inset 4px 0 0 var(--accent); }
+  .strong td { font-weight: 650; }
+  .strong td:not([style]) { color: var(--text); }
+</style>

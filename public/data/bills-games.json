@@ -1,0 +1,107 @@
+{
+ "source": "nflverse play-by-play and depth charts",
+ "team": "BUF",
+ "season": 2026,
+ "splitWeek": 7,
+ "rows": [
+  {
+   "week": 1,
+   "opponent": "HOU",
+   "plays": 79,
+   "epa": 0.0747,
+   "expected": 0.0413,
+   "backup": false,
+   "qbs": "Stroud"
+  },
+  {
+   "week": 2,
+   "opponent": "DET",
+   "plays": 65,
+   "epa": 0.2557,
+   "expected": 0.1206,
+   "backup": false,
+   "qbs": "Goff"
+  },
+  {
+   "week": 3,
+   "opponent": "LAC",
+   "plays": 69,
+   "epa": -0.0663,
+   "expected": -0.0882,
+   "backup": false,
+   "qbs": "Herbert"
+  },
+  {
+   "week": 4,
+   "opponent": "NE",
+   "plays": 74,
+   "epa": 0.1521,
+   "expected": 0.0524,
+   "backup": false,
+   "qbs": "Maye"
+  },
+  {
+   "week": 5,
+   "opponent": "LA",
+   "plays": 82,
+   "epa": 0.2434,
+   "expected": 0.0585,
+   "backup": false,
+   "qbs": "Stafford"
+  },
+  {
+   "week": 6,
+   "opponent": "LV",
+   "plays": 66,
+   "epa": 0.1401,
+   "expected": 0.0428,
+   "backup": false,
+   "qbs": "Cousins"
+  },
+  {
+   "week": 8,
+   "opponent": "BAL",
+   "plays": 50,
+   "epa": -0.3878,
+   "expected": -0.1222,
+   "backup": true,
+   "qbs": "Fagnano"
+  },
+  {
+   "week": 9,
+   "opponent": "MIN",
+   "plays": 47,
+   "epa": -0.4715,
+   "expected": -0.0874,
+   "backup": true,
+   "qbs": "Wentz"
+  },
+  {
+   "week": 10,
+   "opponent": "NYJ",
+   "plays": 70,
+   "epa": -0.1116,
+   "expected": -0.0386,
+   "backup": true,
+   "qbs": "Klubnik/Smith"
+  },
+  {
+   "week": 11,
+   "opponent": "MIA",
+   "plays": 57,
+   "epa": -0.2147,
+   "expected": -0.1407,
+   "backup": true,
+   "qbs": "McCord"
+  },
+  {
+   "week": 12,
+   "opponent": "KC",
+   "plays": 53,
+   "epa": -0.0695,
+   "expected": 0.0919,
+   "backup": false,
+   "qbs": "Mahomes"
+  }
+ ]
+}

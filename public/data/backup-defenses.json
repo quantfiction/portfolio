@@ -1,0 +1,152 @@
+{
+ "source": "nflverse play-by-play and depth charts",
+ "team": "BUF",
+ "season": 2026,
+ "minPlays": 100,
+ "rows": [
+  {
+   "defteam": "BUF",
+   "plays": 189,
+   "epa": -0.3103,
+   "adj_epa": -0.1969
+  },
+  {
+   "defteam": "KC",
+   "plays": 128,
+   "epa": -0.1953,
+   "adj_epa": -0.1463
+  },
+  {
+   "defteam": "JAX",
+   "plays": 147,
+   "epa": -0.1898,
+   "adj_epa": -0.1345
+  },
+  {
+   "defteam": "PIT",
+   "plays": 191,
+   "epa": -0.2325,
+   "adj_epa": -0.124
+  },
+  {
+   "defteam": "CHI",
+   "plays": 107,
+   "epa": -0.1079,
+   "adj_epa": -0.0697
+  },
+  {
+   "defteam": "NE",
+   "plays": 129,
+   "epa": -0.137,
+   "adj_epa": -0.0694
+  },
+  {
+   "defteam": "CAR",
+   "plays": 199,
+   "epa": -0.1293,
+   "adj_epa": -0.0355
+  },
+  {
+   "defteam": "SEA",
+   "plays": 241,
+   "epa": -0.0712,
+   "adj_epa": -0.0345
+  },
+  {
+   "defteam": "CLE",
+   "plays": 108,
+   "epa": -0.0946,
+   "adj_epa": -0.0192
+  },
+  {
+   "defteam": "DEN",
+   "plays": 117,
+   "epa": -0.0979,
+   "adj_epa": -0.0175
+  },
+  {
+   "defteam": "NYG",
+   "plays": 133,
+   "epa": -0.0818,
+   "adj_epa": -0.0043
+  },
+  {
+   "defteam": "SF",
+   "plays": 130,
+   "epa": -0.0022,
+   "adj_epa": 0.0102
+  },
+  {
+   "defteam": "IND",
+   "plays": 187,
+   "epa": -0.0668,
+   "adj_epa": 0.0211
+  },
+  {
+   "defteam": "WAS",
+   "plays": 284,
+   "epa": -0.0332,
+   "adj_epa": 0.0375
+  },
+  {
+   "defteam": "CIN",
+   "plays": 140,
+   "epa": 0.0071,
+   "adj_epa": 0.0464
+  },
+  {
+   "defteam": "NYJ",
+   "plays": 163,
+   "epa": -0.0356,
+   "adj_epa": 0.0555
+  },
+  {
+   "defteam": "PHI",
+   "plays": 136,
+   "epa": 0.0326,
+   "adj_epa": 0.0699
+  },
+  {
+   "defteam": "GB",
+   "plays": 332,
+   "epa": 0.0399,
+   "adj_epa": 0.0836
+  },
+  {
+   "defteam": "ARI",
+   "plays": 200,
+   "epa": 0.0562,
+   "adj_epa": 0.0862
+  },
+  {
+   "defteam": "ATL",
+   "plays": 135,
+   "epa": 0.0418,
+   "adj_epa": 0.0948
+  },
+  {
+   "defteam": "LAC",
+   "plays": 122,
+   "epa": 0.056,
+   "adj_epa": 0.0962
+  },
+  {
+   "defteam": "HOU",
+   "plays": 144,
+   "epa": 0.1225,
+   "adj_epa": 0.1379
+  },
+  {
+   "defteam": "NO",
+   "plays": 198,
+   "epa": 0.0958,
+   "adj_epa": 0.1397
+  },
+  {
+   "defteam": "DAL",
+   "plays": 258,
+   "epa": 0.1512,
+   "adj_epa": 0.2172
+  }
+ ]
+}

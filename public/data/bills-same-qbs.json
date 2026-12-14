@@ -1,0 +1,82 @@
+{
+ "source": "nflverse play-by-play and depth charts",
+ "team": "BUF",
+ "season": 2026,
+ "splitWeek": 7,
+ "throughWeek": 12,
+ "minPlays": 10,
+ "rows": [
+  {
+   "posteam": "MIA",
+   "qb_name": "K.McCord",
+   "backup": true,
+   "plays_vs": 57,
+   "epa_vs": -0.2146980206891776,
+   "plays_others": 142,
+   "epa_others": -0.14507983522493056
+  },
+  {
+   "posteam": "KC",
+   "qb_name": "P.Mahomes",
+   "backup": false,
+   "plays_vs": 53,
+   "epa_vs": -0.06953207782846378,
+   "plays_others": 636,
+   "epa_others": 0.13044658523139718
+  },
+  {
+   "posteam": "MIN",
+   "qb_name": "C.Wentz",
+   "backup": true,
+   "plays_vs": 47,
+   "epa_vs": -0.47151133356116787,
+   "plays_others": 111,
+   "epa_others": 0.030935928170131338
+  },
+  {
+   "posteam": "BAL",
+   "qb_name": "J.Fagnano",
+   "backup": true,
+   "plays_vs": 39,
+   "epa_vs": -0.34183849101512925,
+   "plays_others": 56,
+   "epa_others": -0.238616724585082
+  },
+  {
+   "posteam": "NYJ",
+   "qb_name": "C.Klubnik",
+   "backup": true,
+   "plays_vs": 36,
+   "epa_vs": -0.14705522875096205,
+   "plays_others": null,
+   "epa_others": null
+  },
+  {
+   "posteam": "NYJ",
+   "qb_name": "G.Smith",
+   "backup": false,
+   "plays_vs": 34,
+   "epa_vs": -0.07410212124170316,
+   "plays_others": 661,
+   "epa_others": 0.022654149475723445
+  },
+  {
+   "posteam": "BAL",
+   "qb_name": "T.Huntley",
+   "backup": true,
+   "plays_vs": 10,
+   "epa_vs": -0.5626881990493955,
+   "plays_others": 228,
+   "epa_others": -0.04258600183868486
+  },
+  {
+   "posteam": "BAL",
+   "qb_name": "L.Jackson",
+   "backup": false,
+   "plays_vs": 1,
+   "epa_vs": -0.42932244504561173,
+   "plays_others": 218,
+   "epa_others": 0.19948542552881116
+  }
+ ]
+}

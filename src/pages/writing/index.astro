@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import WritingList from '../../components/WritingList.astro';
+import { listed } from '../../lib/content';
+
+const entries = await listed('writing');
+---
+<Base title="Writing" description="Analyses and build notes by Brian Blandin.">
+  <div class="w">
+    <header class="intro">
+      <p class="mono">Writing</p>
+      <h1>Writing.</h1>
+      <p class="dim">Analyses on public data, and notes on what I'm building.</p>
+    </header>
+    {entries.length > 0 ? <WritingList entries={entries} /> : <p class="dim">Nothing here yet.</p>}
+  </div>
+</Base>
+
+<style>
+  .intro { padding: 48px 0; max-width: 760px; }
+  h1 { font-size: clamp(38px, 5vw, 64px); font-weight: 600; letter-spacing: -.045em; line-height: 1.02; margin-top: 16px; }
+  .intro .dim { margin-top: 16px; font-size: 18px; }
+</style>

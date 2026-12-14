@@ -1,0 +1,212 @@
+---
+title: "The Bills swapped identities at the bye. Which team is real?"
+date: 2026-12-02
+summary: "A piss-poor defense turned into the league's best, and an elite offense forgot how to pass. The backups, the November slump, and what history says comes next."
+featured: true
+status: draft
+---
+import Figure from '../../components/Figure.astro';
+import Chart from '../../components/Chart.astro';
+import Swatch from '../../components/Swatch.astro';
+import PeriodTable from '../../components/PeriodTable.astro';
+import allenProfile from '../../../public/data/allen-profile.json';
+import allenDepth from '../../../public/data/allen-depth.json';
+
+> DRAFT. Data through Week 12 of 2026. Season split at Buffalo's Week 7 bye: Weeks 1–6 vs 7–12 for every team.
+
+Since the Bills' bye week:
+
+- A piss-poor defense has looked like juggernauts while beating up on benchwarmers
+- An elite offense with a Hall of Fame QB has forgotten how to pass the ball
+- The rain and the refs conspired to hand them another regular-season win over KC
+
+What's going on in Buffalo?
+
+*Quick primer if you don't watch football: everything here is EPA per play (expected points added), how much each play moved a team's expected score given the down, distance and field position, measured against league average. Offenses want it high, defenses want it low, so the defense axes are flipped: up (or right) is always better.*
+
+## The swap
+
+If we split the season to date in half, the EPA numbers:
+
+- **Offense:** +0.17 (1st) → 0.00 (16th)
+- **Defense:** +0.12 (31st) → −0.25 (1st)
+
+<Figure
+  n={1}
+  title="The Bills swapped identities at the bye"
+  why="Two measures and two moments per team, so it's a scatter with an arrow from one stretch to the next. Everyone else stays small and faded; the only arrow in colour is the one this is about."
+  source="nflverse play-by-play"
+  note="Dropbacks and designed runs. Dashed lines = NFL average."
+>
+  <Fragment slot="subtitle">2026 EPA/play in Weeks 1–6 (small, faded) and Weeks 7–12 (arrowhead), each stretch vs. league average</Fragment>
+  <Chart name="identity-arrows" data="/data/identity-shift.json" label="Scatter of every NFL team's offense and defense EPA per play in Weeks 1 to 6 and 7 to 12, with an arrow per team. Buffalo moves from strong offense and weak defense to average offense and the best defense." />
+</Figure>
+
+In combination, no team since at least 1999 has had an identity shift this dramatic at this point in the season. Only the 2001 Jets are close.
+
+Is that just where I happened to draw the line? Buffalo has played 11 games, and there are 462 ways to deal those into a group of 6 and a group of 5. Only 0.6% of them move the team as far as the real split does. The bye is where it changed.
+
+<Figure
+  n={2}
+  title="Mid-season identity swaps"
+  why="Plotting the change instead of the level puts 'no change' at the origin, so distance from the middle is the size of the swap. The rings say how rare a move is without needing another axis."
+  source="nflverse play-by-play"
+  note="Dropbacks and designed runs. Lighter dots = 2026."
+>
+  <Fragment slot="subtitle">Change in EPA/play from Weeks 1–6 to Weeks 7–12, every team 1999–2026, each stretch vs. league average</Fragment>
+  <Chart name="swap-history" data="/data/identity-swaps.json" label="Scatter of every NFL team-season since 1999: change in offense and in defense from Weeks 1 to 6 to Weeks 7 to 12. The 2026 Bills are the furthest point toward 'defense took over'." />
+</Figure>
+
+## Game by game
+
+In each of their first 6 games, the defense played considerably worse (by EPA) than those teams normally gained on offense. Since then, they've played above expectation in every single game.
+
+<Figure
+  n={3}
+  title="Game by game: EPA allowed and the QB faced"
+  why="One bar per game, with a diamond for what that offense usually gains with that QB, so every game gets judged against its own bar. Orange bars are backups, which is the obvious objection."
+  source="nflverse play-by-play and depth charts"
+  note="Backup = not QB1 on his team's depth chart before Week 1."
+>
+  <Fragment slot="subtitle">
+    BUF defense, 2026 · bars: EPA/play allowed
+    <Swatch role="subtle" glyph="■">vs starting QB</Swatch>
+    <Swatch series={1} glyph="■">vs backup QB</Swatch>
+    <Swatch role="text" glyph="◇">that offense's usual EPA/play with that QB</Swatch>
+  </Fragment>
+  <Chart name="game-bars" data="/data/bills-games.json" label="Bar chart of EPA per play Buffalo's defense allowed in each game of 2026, with a diamond for what each offense usually gains. Worse than expected in every game before the Week 7 bye, better in every game after." />
+</Figure>
+
+## "They only played backups"
+
+But hang on a minute.. all of the QBs they beat were backups! *Any* defense would look good against those scrubs!
+
+Could you imagine if the Jags defense got to play against JJ McCarthy, or if defensive genius Mike Macdonald went up against "Mac Jones"?
+
+Fair enough, so let's look at the same offenses against everyone else.
+
+<Figure
+  n={4}
+  title="The same offenses, against everyone else"
+  why="If these offenses were just bad, they'd be bad against everybody. A dumbbell puts each one's usual output and its output against Buffalo on the same row, so the gap is the answer. The pooled row is the only heavy one because it's the one the claim rests on."
+  source="nflverse play-by-play and depth charts"
+  note="QBs with 10+ plays vs BUF; not shown: C. Klubnik (36 plays, no other games), L. Jackson (1 play). The All row weights each QB by his plays vs BUF."
+>
+  <Fragment slot="subtitle">
+    Offenses BUF faced in Weeks 7–12, 2026, by QB ·
+    <Swatch role="muted" ring>EPA/play vs every other defense</Swatch>
+    <Swatch role="accent">EPA/play vs BUF</Swatch>
+  </Fragment>
+  <Chart name="same-qbs" data="/data/bills-same-qbs.json" label="Dumbbell chart: for each offense Buffalo faced in Weeks 7 to 12, EPA per play against every other defense and against Buffalo." />
+</Figure>
+
+Every one of them did worse against Buffalo, starters included. Mahomes went from +0.13 against everyone else to −0.07.
+
+Well as it turns out, 57 different QBs have started games this season, on pace for a record in a non-strike NFL season. Backups have taken 20% of all offensive snaps, and a backup costs his offense about 0.10 EPA/play. And the Bills haven't even faced the most of them (9th by number of snaps, 7th by share of snaps). They've just outplayed the rest of the league when you factor it in.
+
+<Figure
+  n={5}
+  title="Defenses against backup quarterbacks"
+  why="Raw against adjusted on one row, for every defense, so you can see who benefited from the schedule and who didn't. Sorted by the adjusted number, which is the one that matters."
+  source="nflverse play-by-play and depth charts"
+  note="Backup = not QB1 on his team's depth chart before Week 1."
+>
+  <Fragment slot="subtitle">
+    2026 defenses with 100+ plays against backup QBs (plays in brackets) ·
+    <Swatch role="muted" ring>raw EPA/play allowed</Swatch>
+    <Swatch role="accent">adjusted for which backup and which offense</Swatch>
+  </Fragment>
+  <Chart name="backup-defenses" data="/data/backup-defenses.json" label="Dumbbell chart of every defense's EPA per play allowed against backup quarterbacks, raw and adjusted. Buffalo is first after adjusting, at minus 0.197." />
+</Figure>
+
+Adjusting every defense for the QB it faced on every play, Buffalo goes from 30th before the bye to 1st after. The quarterbacks explain about a quarter of the improvement; the other 74% survives. Five games isn't much, but the change is 3.5 standard errors.
+
+## What about the offense?
+
+Surely this is a case of Josh having no one around him and having to put the team on his back, right?
+
+err, no.
+
+Running the ball has looked ~exactly the same in both halves of the season. Passing on the other hand..
+
+<Figure
+  n={6}
+  title="It's the passing, not the running"
+  why="Three kinds of play, two stretches: a slope chart shows which ones moved and which held. Play counts sit under each label so nobody reads much into a slope on 20 plays."
+  source="nflverse play-by-play"
+  note="Dropbacks include sacks and scrambles. League EPA/play: dropbacks +0.06 → +0.05, designed runs −0.06 → −0.03. Not shown: 1 other dropback."
+>
+  <Fragment slot="subtitle">BUF offense, 2026: EPA/play by kind of play</Fragment>
+  <Chart name="play-types" data="/data/bills-play-types.json" label="Slope chart of Buffalo's EPA per play by kind of play, Weeks 1 to 6 vs 7 to 12. Allen's dropbacks fell from plus 0.27 to minus 0.03; designed runs held steady." />
+</Figure>
+
+Allen's dropbacks went from +0.27 to −0.03 EPA/play. And no, it's not that the pass defenses got tougher; they were only slightly better than the early ones.
+
+## "Allen always slumps in November"
+
+Well it's November, and JA17 always slumps in November!
+
+He does, a little. Since 2020 his November is about 0.10 EPA/dropback worse than his other months. Usually that's explained by throwing a few more picks: take the interceptions out and his November looks like his December. It's not the cold either, since December is colder and windier and he's fine.
+
+This year is different:
+
+- EPA has flipped fully negative
+- CPOE and success rate have plummeted
+- Scramble rate is at career lows, and he's facing more blitzes than ever (possibly as a result)
+
+<Figure
+  n={7}
+  title="Allen's usual November vs. his 2026 slump"
+  why="Lots of measures and the exact values matter, so it's a table. Each cell is coloured against his own 2020–25 average, which puts the normal November dip and the 2026 slump in the same row."
+  source="nflverse play-by-play, FTN charting and Next Gen Stats"
+  note="Months by game date. † FTN charting, whose history starts in 2022. Uncoloured rows have no better direction."
+>
+  <Fragment slot="subtitle">J. Allen, regular-season dropbacks · each row against his 2020–25 average: <Swatch role="positive" glyph="■">better</Swatch> <Swatch role="negative" glyph="■">worse</Swatch></Fragment>
+  <PeriodTable spec={allenProfile} caption="Josh Allen's dropback measures: 2020 to 2025 overall and by month, and 2026 Weeks 1 to 6 and 7 to 12." />
+</Figure>
+
+## Where it went
+
+He isn't holding onto the ball longer, throwing deeper on average, or forcing it into more tight windows.
+
+Some of it isn't on him. His receivers have dropped 13 passes since the bye, up from 6, about 11% of catchable balls against a normal 5%, spread across nine different guys. Count those as catches and his completion percentage over expected is still positive. That's about half of the accuracy drop.
+
+The differentiating factor, so far as I can tell: short passing (throws 0–9 yards downfield) has been abysmal, off-the-charts bad compared to his play since 2020. That's half his attempts, and it's gone from +0.19 EPA/attempt (his 2020–25 average) to −0.13.
+
+<Figure
+  n={8}
+  title="Allen's short passing game went negative"
+  why="Same table as before, split by how far downfield the throw went. The 0–9 yard row is marked because it's half his throws and the only one that flipped."
+  source="nflverse play-by-play"
+  note="Regular season, months by game date. Sacks and scrambles excluded."
+>
+  <Fragment slot="subtitle">J. Allen, pass attempts by air yards · each row against his 2020–25 average: <Swatch role="positive" glyph="■">better</Swatch> <Swatch role="negative" glyph="■">worse</Swatch></Fragment>
+  <PeriodTable spec={allenDepth} caption="Josh Allen's passing by air yards: EPA per attempt, completion over expected, interception rate and share of attempts, 2020 to 2025 and 2026." />
+</Figure>
+
+## So which one is the real Bills?
+
+Probably neither.
+
+I ran the same split on every team-season from 1999 to 2025, 861 of them, and checked what happened from Week 13 on. Teams keep about half of a mid-season swap (49%). Here's the catch: if you deal the same games into two random halves instead, they also keep about half (49% ± 3%). The bye, or wherever the line falls, tells you nothing about what comes next.
+
+Those 2001 Jets, the only team close to this Bills swap? Kept none of it.
+
+<Figure
+  n={9}
+  title="How much of a mid-season swap lasts"
+  why="One bar per team, from 'back to who they were' at 0% to 'still the new team' at 100%, so how much stuck is just the bar's length. The dashed line is the average across every team-season, which is the number Buffalo should expect."
+  source="nflverse play-by-play"
+  note="Dropbacks and designed runs, each stretch vs. league average. Dashed = slope across all team-seasons."
+>
+  <Fragment slot="subtitle">The 12 largest offense-for-defense swaps from Weeks 1–6 to 7–12, 1999–2025: share of the swap still there in Weeks 13+</Fragment>
+  <Chart name="swap-kept" data="/data/swap-kept.json" label="Bar chart of how much of each of the 12 largest mid-season swaps since 1999 lasted into Weeks 13 and on. The average across all team-seasons is 49%." />
+</Figure>
+
+Plug Buffalo's two halves into that and you get an offense around +0.05 and a defense around −0.03 for the rest of the year: pretty close to average on both sides, and nothing like either version we've seen. That model only sees team totals, though, and the QB adjustment above says the defense is more real than your average swap.
+
+And for the "if they ever put it all together" crowd: of the 27 previous teams with a swap toward defense this big, exactly one did it.
+
+## What this doesn't tell us
+
+Five games is a small sample, especially for an offense. The passing stuff describes what changed, not why, and the drops and the short game could easily be the same problem. Weeks 13 onward are the real test.

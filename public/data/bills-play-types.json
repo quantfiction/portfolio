@@ -1,0 +1,81 @@
+{
+ "source": "nflverse play-by-play",
+ "team": "BUF",
+ "season": 2026,
+ "qb": "J.Allen",
+ "stretches": [
+  [
+   1,
+   6
+  ],
+  [
+   7,
+   12
+  ]
+ ],
+ "rows": [
+  {
+   "kind": "other_dropback",
+   "stretch": 1,
+   "plays": 1,
+   "epa": 3.2187,
+   "success": 1.0,
+   "league_epa": 0.0483,
+   "league_success": 0.4604
+  },
+  {
+   "kind": "other_run",
+   "stretch": 0,
+   "plays": 132,
+   "epa": 0.0372,
+   "success": 0.4621,
+   "league_epa": -0.0602,
+   "league_success": 0.4193
+  },
+  {
+   "kind": "other_run",
+   "stretch": 1,
+   "plays": 158,
+   "epa": 0.0353,
+   "success": 0.443,
+   "league_epa": -0.0299,
+   "league_success": 0.4232
+  },
+  {
+   "kind": "qb_dropback",
+   "stretch": 0,
+   "plays": 223,
+   "epa": 0.2676,
+   "success": 0.5067,
+   "league_epa": 0.0619,
+   "league_success": 0.4615
+  },
+  {
+   "kind": "qb_dropback",
+   "stretch": 1,
+   "plays": 180,
+   "epa": -0.0314,
+   "success": 0.4444,
+   "league_epa": 0.0483,
+   "league_success": 0.4604
+  },
+  {
+   "kind": "qb_run",
+   "stretch": 0,
+   "plays": 24,
+   "epa": 0.1986,
+   "success": 0.7083,
+   "league_epa": -0.0602,
+   "league_success": 0.4193
+  },
+  {
+   "kind": "qb_run",
+   "stretch": 1,
+   "plays": 18,
+   "epa": 0.2349,
+   "success": 0.6111,
+   "league_epa": -0.0299,
+   "league_success": 0.4232
+  }
+ ]
+}

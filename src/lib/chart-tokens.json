@@ -1,50 +1,49 @@
 {
-  "$comment": "Shared chart tokens. Same values feed the Observable Plot theme (src/lib/chart-theme.ts) and, later, the Plotly template for notebooks. Sizes are CSS px at web scale. Rules distilled from tie-social-charts (newest, wins conflicts), viz_guide, widget_sandbox and football_stuff.",
+  "$comment": "Chart tokens for the site. The colour roles are the dark theme of football_stuff's brand file (src/qf_football/assets/brand/quantfiction.json), retuned for this site's warm dark background. Chart code names a role, never a hex value. Sizes are CSS px.",
   "color": {
-    "surface": "#12100d",
-    "ink": "#f1ece3",
-    "inkDim": "#9c9488",
-    "inkFaint": "#675f55",
-    "focus": "#8f9bff",
-    "context": "#5a534a",
+    "background": "#12100d",
+    "text": "#f1ece3",
+    "subtle": "#9c9488",
     "grid": "#2d2822",
-    "zero": "#675f55",
-    "band": "#8f9bff",
-    "bandOpacity": 0.1
+    "reference": "#5a534a",
+    "accent": "#8f9bff",
+    "positive": "#34d399",
+    "negative": "#f87171",
+    "muted": "#3d3731",
+    "series": ["#8f9bff", "#f4a259", "#4fd1c5", "#f06292", "#a0aec0", "#e5c76b"]
   },
   "font": {
-    "sans": "\"Geist Variable\", \"Geist\", system-ui, sans-serif",
-    "mono": "\"Geist Mono Variable\", \"Geist Mono\", ui-monospace, monospace"
+    "sans": "\"Geist Variable\", \"Geist\", system-ui, sans-serif"
   },
   "size": {
-    "tick": 11,
-    "label": 12.5,
-    "endLabel": 12.5,
-    "tip": 12.5
+    "tick": 12.5,
+    "rowLabel": 13.5,
+    "value": 12,
+    "valueKey": 13.5
   },
   "stroke": {
-    "focus": 2,
-    "context": 1,
     "grid": 1,
-    "gridDash": "3 4",
-    "zero": 1.5,
     "reference": 1.5,
-    "referenceDash": "1 3",
-    "dotRadius": 4,
-    "dotRing": 2
+    "referenceDash": "6 5",
+    "referenceDot": "1.5 4",
+    "connector": 2,
+    "connectorKey": 4,
+    "ring": 1.5
+  },
+  "mark": {
+    "dot": 5.5,
+    "dotKey": 7,
+    "valueOffset": 10
   },
   "layout": {
-    "aspect": 0.56,
-    "aspectNarrow": 0.8,
     "narrowBelow": 560,
-    "minHeight": 260,
-    "maxHeight": 440,
-    "marginLeft": 40,
-    "marginRight": 96,
-    "marginRightNarrow": 72,
-    "marginTop": 16,
-    "marginBottom": 36,
-    "headroom": 0.04,
-    "maxTicksY": 6
+    "padShare": 0.12,
+    "padFallback": 0.05,
+    "rowPitch": 52,
+    "rowPitchNarrow": 60,
+    "labelGutter": 0.24,
+    "marginTop": 14,
+    "marginBottom": 30,
+    "marginSide": 14
   }
 }

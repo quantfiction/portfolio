@@ -6,8 +6,8 @@ import { listed, formatDate } from '../../lib/content';
 import '../../styles/prose.css';
 
 export async function getStaticPaths() {
-  const notes = await listed('notes');
-  return notes.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const entries = await listed('writing');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
@@ -15,7 +15,7 @@ const d = entry.data;
 ---
 <Base title={d.title} description={d.summary}>
   <article class="w note">
-    <p class="mono kicker"><a href="/notes">Notes</a><span aria-hidden="true">·</span><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time><DraftBadge status={d.status} /></p>
+    <p class="mono kicker"><a href="/writing">Writing</a><span aria-hidden="true">·</span><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time><DraftBadge status={d.status} /></p>
     <h1>{d.title}</h1>
     <div class="prose"><Content /></div>
   </article>

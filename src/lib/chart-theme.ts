@@ -1,71 +1,50 @@
-// Observable Plot theme for the site. Every value comes from chart-tokens.json;
-// the rules are written in docs/chart-guide.md. Charts import the helpers here
-// instead of styling marks one by one, so every figure reads as one system.
+// Observable Plot theme for the site: the rules and primitives of football_stuff's
+// Plotly package (src/qf_football/viz and charts), redrawn for the web. Chart code
+// names colour roles from chart-tokens.json and builds from the primitives here.
+//
+// House rules carried over:
+// - Every mark sits on its true value; labels leave a point only with a leader line.
+// - One focus in `accent`, drawn last and largest; context in `muted`/`subtle`.
+// - No legend: the subtitle carries the key with coloured swatches.
+// - An axis whose low values are good is flipped, and its title says so.
+// - The y-axis title is horizontal, above the plot; the x title carries an arrow.
 import * as Plot from '@observablehq/plot';
 import tokens from './chart-tokens.json';
 
 export const t = tokens;
-const { color, font, size, stroke, layout } = tokens;
+export const c = tokens.color;
+const { font, size, stroke, mark, layout } = tokens;
 
 // ---- Numbers --------------------------------------------------------------
 
-const SUFFIXES: [number, string][] = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'k']];
-
-/** 3 significant figures with k/M/B/T, suffix chosen after rounding (never "1000M"). */
-export function fmtNum(v: number, opts: { unit?: '' | '$' | '%'; signed?: boolean; sig?: number } = {}): string {
-  const { unit = '', signed = false, sig = 3 } = opts;
+/** Signed fixed-point with a true minus: "+0.20", "−0.07". */
+export function signed(v: number, digits = 2): string {
   if (!Number.isFinite(v)) return '–';
-  const sign = v < 0 ? '−' : signed && v > 0 ? '+' : '';
-  let a = Math.abs(v);
-  let suffix = '';
-  if (unit !== '%') {
-    for (const [base, s] of SUFFIXES) {
-      if (Number(a.toPrecision(sig)) >= base) { a /= base; suffix = s; break; }
-    }
-  }
-  const digits = a === 0 ? 0 : Math.max(0, sig - 1 - Math.floor(Math.log10(a)));
-  const body = Number(a.toFixed(Math.min(digits, 2))).toLocaleString('en-US', { maximumFractionDigits: 2 });
-  return unit === '$' ? `${sign}$${body}${suffix}` : `${sign}${body}${suffix}${unit}`;
+  const s = Math.abs(v).toFixed(digits);
+  const zero = Number(s) === 0;
+  return `${zero ? '+' : v < 0 ? '−' : '+'}${s}`;
 }
 
-/** Tick labels round harder than value labels: "10%", "$2B". */
-export const tickPct = (v: number) => `${v < 0 ? '−' : ''}${Math.abs(v)}%`;
+// ---- Scales ---------------------------------------------------------------
 
-// ---- Layout ---------------------------------------------------------------
+/** Data range padded by `share` of its span on both sides (fallback when the span is 0). */
+export function padded(values: number[], share = layout.padShare): [number, number] {
+  const lo = Math.min(...values), hi = Math.max(...values);
+  const pad = hi > lo ? (hi - lo) * share : layout.padFallback;
+  return [lo - pad, hi + pad];
+}
 
-export function frame(width: number) {
-  const narrow = width < layout.narrowBelow;
-  const h = Math.round(width * (narrow ? layout.aspectNarrow : layout.aspect));
+export const isNarrow = (width: number) => width < layout.narrowBelow;
+
+/** Shared Plot options: fonts, transparent background, overflow for labels. */
+export function base(width: number, height: number) {
   return {
     width,
-    height: Math.min(layout.maxHeight, Math.max(layout.minHeight, h)),
-    marginLeft: layout.marginLeft,
-    marginRight: narrow ? layout.marginRightNarrow : layout.marginRight,
-    marginTop: layout.marginTop,
-    marginBottom: layout.marginBottom,
-    narrow,
-  };
-}
-
-/** Lines float to fit the data with headroom; bars must pass zeroBased. */
-export function domainY(values: number[], opts: { zeroBased?: boolean; include?: number[] } = {}): [number, number] {
-  const all = [...values, ...(opts.include ?? []), ...(opts.zeroBased ? [0] : [])];
-  let lo = Math.min(...all), hi = Math.max(...all);
-  const pad = (hi - lo) * layout.headroom;
-  hi += pad;
-  if (!opts.zeroBased || lo < 0) lo -= pad;
-  return [lo, hi];
-}
-
-/** Shared Plot options: fonts, surface, quiet axes. */
-export function base(width: number) {
-  const f = frame(width);
-  return {
-    ...f,
+    height,
     style: {
       background: 'transparent',
-      color: color.inkFaint,
-      fontFamily: font.mono,
+      color: c.text,
+      fontFamily: font.sans,
       fontSize: `${size.tick}px`,
       overflow: 'visible',
     },
@@ -74,53 +53,179 @@ export function base(width: number) {
 
 // ---- Marks ----------------------------------------------------------------
 
-/** Value-axis grid: dashed hairlines. The category/date axis never gets a grid. */
-export const gridY = (ticks: number | number[] = layout.maxTicksY) =>
-  Plot.gridY({ ticks, stroke: color.grid, strokeOpacity: 1, strokeWidth: stroke.grid, strokeDasharray: stroke.gridDash });
+export const gridX = (ticks?: number) => Plot.gridX({ ticks, stroke: c.grid, strokeOpacity: 1, strokeWidth: stroke.grid });
+export const gridY = (ticks?: number) => Plot.gridY({ ticks, stroke: c.grid, strokeOpacity: 1, strokeWidth: stroke.grid });
 
-/** Emphasised zero rule, drawn whenever 0 is in the domain. */
-export const zeroRule = () => Plot.ruleY([0], { stroke: color.zero, strokeWidth: stroke.zero });
+type RefStyle = 'dash' | 'dot' | 'solid';
+const dash = (s: RefStyle) => (s === 'dash' ? stroke.referenceDash : s === 'dot' ? stroke.referenceDot : undefined);
 
-/**
- * A dotted reference line and its label. Place `rule` under the data and
- * `label` over it, so a line crossing the label never cuts through the text.
- */
-export function reference(y: number, text: string) {
-  return {
-    rule: Plot.ruleY([y], { stroke: color.inkDim, strokeWidth: stroke.reference, strokeDasharray: stroke.referenceDash }),
-    label: Plot.text([y], {
-      y: (d) => d, frameAnchor: 'left', dy: -9, text: () => text, textAnchor: 'start',
-      fill: color.inkDim, fontFamily: font.mono, fontSize: size.tick,
-      stroke: color.surface, strokeWidth: 5, paintOrder: 'stroke', strokeLinejoin: 'round',
-    }),
-  };
-}
-
-/**
- * Spread end labels apart vertically so none overlap, keeping each as close to
- * its true position as possible. Returns pixel offsets (dy) per label.
- */
-export function spreadLabels(ys: number[], gap: number): number[] {
-  const order = ys.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y);
-  const placed = order.map((o) => o.y);
-  for (let pass = 0; pass < 20; pass++) {
-    let moved = false;
-    for (let k = 1; k < placed.length; k++) {
-      const overlap = gap - (placed[k] - placed[k - 1]);
-      if (overlap > 0) { placed[k - 1] -= overlap / 2; placed[k] += overlap / 2; moved = true; }
-    }
-    if (!moved) break;
-  }
-  const dy = new Array(ys.length);
-  order.forEach((o, k) => { dy[o.i] = placed[k] - o.y; });
-  return dy;
-}
+/** Reference line in `reference`: dashed for averages and zero, dotted for period dividers, solid for a signed series' zero. */
+export const refX = (x: number, style: RefStyle = 'dash') =>
+  Plot.ruleX([x], { stroke: c.reference, strokeWidth: stroke.reference, strokeDasharray: dash(style) });
+export const refY = (y: number, style: RefStyle = 'dash') =>
+  Plot.ruleY([y], { stroke: c.reference, strokeWidth: stroke.reference, strokeDasharray: dash(style) });
 
 export const tipStyle = {
-  fill: color.surface,
-  stroke: color.grid,
-  fontFamily: font.mono,
-  fontSize: size.tip,
-  textPadding: 10,
-  lineHeight: 1.45,
+  fill: c.background,
+  stroke: c.reference,
+  fontFamily: font.sans,
+  fontSize: size.value,
+  textPadding: 9,
+  lineHeight: 1.4,
 } as const;
+
+// ---- Dumbbell ---------------------------------------------------------------
+
+export interface DumbbellRow {
+  label: string;
+  start: number;
+  end: number;
+  /** The row the story is about: thick connector in the end colour, bold label, both values labelled. */
+  key?: boolean;
+}
+
+export interface DumbbellOptions {
+  width: number;
+  /** Names of the two states, for the hover tip. */
+  names: [string, string];
+  /** Low values are good: draw the axis reversed so right = better. */
+  flip?: boolean;
+  /** Label every row's end value too (smaller, in the end colour). */
+  labelEnds?: boolean;
+  /** Extra values the x range must include (0 is always included). */
+  include?: number[];
+  xTicks?: number;
+  /** Many rows with short labels (e.g. every defense): tight rows, labels kept in a gutter on phones too. */
+  compact?: boolean;
+}
+
+/**
+ * One row per (label, start, end): a connector, a muted start dot ringed in
+ * `subtle` so it stays visible on the dark background, and an `accent` end dot.
+ * Wide: row labels sit in a left gutter. Narrow: each label sits above its row,
+ * so the dumbbells get the full width.
+ */
+export function dumbbell(rows: DumbbellRow[], o: DumbbellOptions): SVGSVGElement | HTMLElement {
+  const narrow = isNarrow(o.width);
+  // Labels go above each row only on phones with long labels; compact rows keep a gutter.
+  const above = narrow && !o.compact;
+  const pitch = o.compact ? 26 : narrow ? layout.rowPitchNarrow : layout.rowPitch;
+  const marginLeft = above ? layout.marginSide : o.compact ? Math.round(Math.min(110, o.width * 0.22)) : Math.round(o.width * layout.labelGutter);
+  const marginTop = layout.marginTop + (above ? 18 : 0);
+  const height = rows.length * pitch + marginTop + layout.marginBottom;
+  const labels = rows.map((r) => r.label);
+  const keys = rows.filter((r) => r.key);
+  const others = rows.filter((r) => !r.key);
+  const domain = padded([...rows.flatMap((r) => [r.start, r.end]), 0, ...(o.include ?? [])]);
+
+  // "Outside" each end, in screen space: away from the other end.
+  const rightOf = (a: number, b: number) => (o.flip ? a < b : a > b);
+  const valueText = (r: DumbbellRow, which: 'start' | 'end', digits: number) => {
+    const v = r[which], other = which === 'start' ? r.end : r.start;
+    const right = rightOf(v, other);
+    return { x: v, y: r.label, text: signed(v, digits), anchor: right ? ('start' as const) : ('end' as const) };
+  };
+  const keyLabels = keys.flatMap((r) => [
+    { ...valueText(r, 'start', 3), fill: c.subtle },
+    { ...valueText(r, 'end', 3), fill: c.accent },
+  ]);
+  const endLabels = o.labelEnds ? others.map((r) => ({ ...valueText(r, 'end', 2), fill: c.accent })) : [];
+  const points = rows.flatMap((r) => [
+    { label: r.label, x: r.start, name: o.names[0] },
+    { label: r.label, x: r.end, name: o.names[1] },
+  ]);
+
+  // Plot's dx is a constant, so labels are split by side.
+  // The gap from a dot's edge stays the same for the larger key dots.
+  const sideMarks = (data: typeof keyLabels, fontSize: number, fontWeight: number, r: number) =>
+    (['start', 'end'] as const).flatMap((anchor) => {
+      const subset = data.filter((d) => d.anchor === anchor);
+      const gap = mark.valueOffset + r - mark.dot;
+      return subset.length
+        ? [Plot.text(subset, { x: 'x', y: 'y', text: 'text', fill: 'fill', dx: anchor === 'start' ? gap : -gap, textAnchor: anchor, fontSize, fontWeight })]
+        : [];
+    });
+  const rowLabels = above
+    ? [
+        Plot.text(others, { y: 'label', text: 'label', frameAnchor: 'left', textAnchor: 'start', dy: -pitch * 0.36, fill: c.text, fontSize: size.rowLabel }),
+        Plot.text(keys, { y: 'label', text: 'label', frameAnchor: 'left', textAnchor: 'start', dy: -pitch * 0.36, fill: c.text, fontSize: size.rowLabel, fontWeight: 650 }),
+      ]
+    : [
+        Plot.axisY(others.map((r) => r.label), { tickSize: 0, tickPadding: 14, fontSize: size.rowLabel, fill: c.text, label: null }),
+        Plot.axisY(keys.map((r) => r.label), { tickSize: 0, tickPadding: 14, fontSize: size.rowLabel, fill: c.text, fontWeight: 650, label: null }),
+      ];
+
+  return Plot.plot({
+    ...base(o.width, height),
+    marginLeft,
+    // Room for the end-value labels past the furthest dot.
+    marginRight: narrow ? 40 : 56,
+    marginTop,
+    marginBottom: layout.marginBottom,
+    x: { domain: o.flip ? [domain[1], domain[0]] : domain, tickFormat: (v: number) => signed(v, 2), ticks: o.xTicks ?? (narrow ? 4 : 7), label: null },
+    y: { domain: labels, type: 'point', padding: 0.5, axis: null },
+    marks: [
+      gridX(o.xTicks ?? (narrow ? 4 : 7)),
+      refX(0, 'dash'),
+      Plot.axisX({ tickSize: 0, tickPadding: 8, fill: c.text, fontSize: size.tick, ticks: o.xTicks ?? (narrow ? 4 : 7), tickFormat: (v: number) => signed(v, 2), label: null }),
+      ...rowLabels,
+      Plot.link(others, { x1: 'start', x2: 'end', y1: 'label', y2: 'label', stroke: c.grid, strokeWidth: stroke.connector }),
+      Plot.link(keys, { x1: 'start', x2: 'end', y1: 'label', y2: 'label', stroke: c.accent, strokeWidth: stroke.connectorKey }),
+      // Constant radii: a channel would be rescaled by Plot's r scale.
+      ...([[others, mark.dot], [keys, mark.dotKey]] as const).flatMap(([data, r]) => [
+        Plot.dot(data, { x: 'start', y: 'label', r, fill: c.muted, stroke: c.subtle, strokeWidth: stroke.ring }),
+        Plot.dot(data, { x: 'end', y: 'label', r, fill: c.accent }),
+      ]),
+      ...sideMarks(endLabels, size.value, 400, mark.dot),
+      ...sideMarks(keyLabels, size.valueKey, 650, mark.dotKey),
+      Plot.tip(points, Plot.pointer({
+        x: 'x', y: 'label', ...tipStyle,
+        title: (d: { label: string; x: number; name: string }) => `${d.label}\n${d.name}: ${signed(d.x, 3)}`,
+      })),
+    ],
+  });
+}
+
+// ---- Frame ------------------------------------------------------------------
+
+/**
+ * Wraps a plot with its axis titles as HTML, so long titles wrap on a phone:
+ * the y title sits above the plot, flush left; the x title sits under the
+ * plot area.
+ */
+export function framed(svg: Element, titles: { y?: string; x?: string; plotLeft?: number }): HTMLElement {
+  const wrap = document.createElement('div');
+  wrap.className = 'chart-frame';
+  if (titles.y) {
+    const p = document.createElement('p');
+    p.className = 'axis-title y';
+    p.textContent = titles.y;
+    wrap.append(p);
+  }
+  wrap.append(svg);
+  if (titles.x) {
+    const p = document.createElement('p');
+    p.className = 'axis-title x';
+    p.style.paddingLeft = `${titles.plotLeft ?? 0}px`;
+    p.textContent = titles.x;
+    wrap.append(p);
+  }
+  return wrap;
+}
+
+// ---- Logos and equal scales ---------------------------------------------------
+
+/** A team logo served from /public/logos (ESPN marks, resized). */
+export const logo = (team: string) => `/logos/${team}.png`;
+
+/**
+ * Domains for a scatter whose two axes share one scale, so an arrow's length and
+ * angle are true: the larger span sets pixels per unit, padded by `pad`.
+ */
+export function equalDomains(xs: number[], ys: number[], plotW: number, plotH: number, pad = 1.12) {
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const perPx = Math.max((Math.max(...xs) - Math.min(...xs)) / plotW, (Math.max(...ys) - Math.min(...ys)) / plotH) * pad;
+  const hx = (perPx * plotW) / 2, hy = (perPx * plotH) / 2;
+  return { x: [cx - hx, cx + hx] as [number, number], y: [cy - hy, cy + hy] as [number, number] };
+}

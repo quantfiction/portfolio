@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 // Drafts show in `bun run dev` only; production builds include published entries.
 const showDrafts = import.meta.env.DEV;
 
-type Name = 'work' | 'notes';
+type Name = 'work' | 'writing';
 
 export async function listed<C extends Name>(name: C): Promise<CollectionEntry<C>[]> {
   const entries = await getCollection(name, (e) => showDrafts || e.data.status === 'published');

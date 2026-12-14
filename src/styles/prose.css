@@ -1,4 +1,4 @@
-/* Long-form reading: pieces and notes. */
+/* Long-form reading: work pieces and writing. */
 .prose > * { max-width: var(--measure); }
 /* Figures break out of the text column to make room for margin notes. */
 .prose > .fig { max-width: calc(var(--measure) + 252px); }

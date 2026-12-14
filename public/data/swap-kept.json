@@ -1,0 +1,143 @@
+{
+ "source": "nflverse play-by-play",
+ "windows": [
+  [
+   1,
+   6
+  ],
+  [
+   7,
+   12
+  ],
+  [
+   13,
+   22
+  ]
+ ],
+ "allKept": 0.4861,
+ "n": 861,
+ "names": {
+  "ARI": "Cardinals",
+  "ATL": "Falcons",
+  "BAL": "Ravens",
+  "BUF": "Bills",
+  "CAR": "Panthers",
+  "CHI": "Bears",
+  "CIN": "Bengals",
+  "CLE": "Browns",
+  "DAL": "Cowboys",
+  "DEN": "Broncos",
+  "DET": "Lions",
+  "GB": "Packers",
+  "HOU": "Texans",
+  "IND": "Colts",
+  "JAX": "Jaguars",
+  "KC": "Chiefs",
+  "LA": "Rams",
+  "LAC": "Chargers",
+  "LAR": "Rams",
+  "LV": "Raiders",
+  "MIA": "Dolphins",
+  "MIN": "Vikings",
+  "NE": "Patriots",
+  "NO": "Saints",
+  "NYG": "Giants",
+  "NYJ": "Jets",
+  "OAK": "Raiders",
+  "PHI": "Eagles",
+  "PIT": "Steelers",
+  "SD": "Chargers",
+  "SEA": "Seahawks",
+  "SF": "49ers",
+  "STL": "Rams",
+  "TB": "Buccaneers",
+  "TEN": "Titans",
+  "WAS": "Commanders"
+ },
+ "rows": [
+  {
+   "season": 2001,
+   "team": "NYJ",
+   "swap_2": 0.3774,
+   "swap_3": -0.0029,
+   "swap_kept": -0.0078
+  },
+  {
+   "season": 2021,
+   "team": "NYJ",
+   "swap_2": -0.3213,
+   "swap_3": -0.1748,
+   "swap_kept": 0.5439
+  },
+  {
+   "season": 2004,
+   "team": "CHI",
+   "swap_2": 0.3073,
+   "swap_3": 0.0762,
+   "swap_kept": 0.2481
+  },
+  {
+   "season": 2020,
+   "team": "LA",
+   "swap_2": 0.3055,
+   "swap_3": 0.235,
+   "swap_kept": 0.7693
+  },
+  {
+   "season": 2023,
+   "team": "MIA",
+   "swap_2": 0.2997,
+   "swap_3": 0.1358,
+   "swap_kept": 0.4531
+  },
+  {
+   "season": 2013,
+   "team": "DEN",
+   "swap_2": 0.2977,
+   "swap_3": 0.0596,
+   "swap_kept": 0.2002
+  },
+  {
+   "season": 2014,
+   "team": "CLE",
+   "swap_2": 0.2948,
+   "swap_3": 0.2621,
+   "swap_kept": 0.8889
+  },
+  {
+   "season": 2016,
+   "team": "DET",
+   "swap_2": 0.2909,
+   "swap_3": 0.0554,
+   "swap_kept": 0.1906
+  },
+  {
+   "season": 2025,
+   "team": "CIN",
+   "swap_2": -0.2884,
+   "swap_3": -0.055,
+   "swap_kept": 0.1907
+  },
+  {
+   "season": 2019,
+   "team": "TEN",
+   "swap_2": -0.2841,
+   "swap_3": -0.2646,
+   "swap_kept": 0.9311
+  },
+  {
+   "season": 2017,
+   "team": "DET",
+   "swap_2": -0.284,
+   "swap_3": -0.2089,
+   "swap_kept": 0.7355
+  },
+  {
+   "season": 2008,
+   "team": "KC",
+   "swap_2": -0.2691,
+   "swap_3": -0.1776,
+   "swap_kept": 0.66
+  }
+ ]
+}
