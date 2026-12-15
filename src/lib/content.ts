@@ -1,7 +1,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-// Drafts show in `bun run dev` only; production builds include published entries.
-const showDrafts = import.meta.env.DEV;
+// Drafts show in `bun run dev` and on Cloudflare preview builds of any branch
+// other than main, so a piece can be read on its preview URL before it ships.
+// Builds of main (brianblandin.com) include published entries only.
+const branch: string | undefined = import.meta.env.CF_PAGES_BRANCH;
+const showDrafts = import.meta.env.DEV || (branch !== undefined && branch !== 'main');
 
 type Name = 'work' | 'writing';
 
